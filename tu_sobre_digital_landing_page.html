@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Sobre Digital | Invitaciones Web Interactivas</title>
+  <meta name="description" content="Invitaciones web interactivas y modernas para bodas, 15 años, bautismos y cumpleaños en Argentina. Listas para compartir por WhatsApp en 48 hs." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial) & Inter (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#5C151B',
+              dark: '#420E13',
+              light: '#741C24',
+            },
+            gold: {
+              DEFAULT: '#E2BE84',
+              light: '#F0D7AC',
+              dark: '#C9A15F',
+            },
+            cream: '#FAF7F2',
+            charcoal: '#241113',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 10px 30px -10px rgba(226, 190, 132, 0.35)',
+            'card': '0 12px 35px -12px rgba(66, 14, 19, 0.08)',
+            'card-hover': '0 20px 45px -12px rgba(66, 14, 19, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle radial gold glow for hero section */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 75% 30%, rgba(226, 190, 132, 0.16) 0%, rgba(92, 21, 27, 0) 55%),
+        radial-gradient(circle at 15% 80%, rgba(226, 190, 132, 0.09) 0%, rgba(92, 21, 27, 0) 45%),
+        #5C151B;
+    }
+
+    /* Smooth pulse for floating WhatsApp button */
+    @keyframes soft-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: soft-pulse 2.6s infinite;
+    }
+
+    /* Subtle float animation for phone mockup */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: float-slow 5s ease-in-out infinite;
+    }
+
+    /* Accordion smooth transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Custom scrollbar for modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(201, 161, 95, 0.5);
+      border-radius: 9999px;
+    }
+
+    /* Active filter tab transition */
+    .filter-tab.active {
+      background-color: #5C151B;
+      color: #E2BE84;
+      border-color: #5C151B;
+      box-shadow: 0 6px 18px -6px rgba(92, 21, 27, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-gold selection:text-burgundy-dark overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-burgundy/95 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo (Inline SVG) -->
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="Tu Sobre Digital - Inicio">
+        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 25L32 10L54 25" stroke="#E2BE84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 31V19H47V31" fill="#420E13" stroke="#FAF7F2" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M24 27L30 22L36 25L45 17" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="15.5" r="2.2" fill="#420E13" stroke="#FAF7F2" stroke-width="1.8"/>
+          <path d="M32 28C32 30.8 33.2 32 36 32C33.2 32 32 33.2 32 36C32 33.2 30.8 32 28 32C30.8 32 32 30.8 32 28Z" fill="#E2BE84"/>
+          <path d="M39 24.5C39 25.8 39.6 26.4 40.9 26.4C39.6 26.4 39 27 39 28.3C39 27 38.4 26.4 37.1 26.4C38.4 26.4 39 25.8 39 24.5Z" fill="#E2BE84"/>
+          <rect x="10" y="25" width="44" height="27" rx="3" stroke="#E2BE84" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M10 26L32 41L54 26" stroke="#E2BE84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 51L25 36.5" stroke="#E2BE84" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M54 51L39 36.5" stroke="#E2BE84" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-gold">TU SOBRE</span>
+          <span class="block text-[10px] sm:text-[11px] font-medium tracking-[0.28em] text-cream/90 -mt-0.5">DIGITAL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream/85">
+        <a href="#modelos" class="hover:text-gold transition-colors">Demos por plan</a>
+        <a href="#planes" class="hover:text-gold transition-colors">Planes</a>
+        <a href="#como-funciona" class="hover:text-gold transition-colors">Cómo funciona</a>
+        <a href="#faq" class="hover:text-gold transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openOrderModal('clasico')" class="hidden sm:inline-flex items-center gap-2 bg-gold text-burgundy-dark hover:bg-gold-light font-semibold text-sm px-5 py-2.5 rounded-full transition-all shadow-gold-glow active:scale-95">
+          <span>Pedir la mía</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl text-gold hover:bg-burgundy-light/60 transition-colors" aria-label="Abrir menú" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-burgundy-dark border-t border-gold/15 px-4 py-4 space-y-2">
+      <a href="#modelos" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream/90 hover:bg-burgundy-light/60 hover:text-gold font-medium transition-colors">Demos por plan</a>
+      <a href="#planes" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream/90 hover:bg-burgundy-light/60 hover:text-gold font-medium transition-colors">Planes y precios</a>
+      <a href="#como-funciona" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream/90 hover:bg-burgundy-light/60 hover:text-gold font-medium transition-colors">Cómo funciona</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-cream/90 hover:bg-burgundy-light/60 hover:text-gold font-medium transition-colors">Preguntas frecuentes</a>
+      <button type="button" onclick="toggleMobileMenu(true); openOrderModal('clasico');" class="w-full mt-2 flex items-center justify-center gap-2 bg-gold text-burgundy-dark font-semibold px-5 py-3 rounded-xl">
+        <span>Pedir mi invitación</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="hero-glow text-cream pt-12 pb-24 sm:pt-20 sm:pb-32 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/35 text-gold text-xs sm:text-sm font-medium tracking-wide mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+            Invitaciones web interactivas
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-cream">
+            El primer detalle de tu evento, <span class="text-gold italic font-semibold">en un solo link.</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-cream/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Diseños modernos y animados para bodas, 15 años, bautismos y cumpleaños. Elegí tu plan, completá tus datos y compartila por WhatsApp en 48 hs.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#planes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-burgundy-dark font-bold px-7 py-3.5 rounded-full shadow-gold-glow transition-all active:scale-95">
+              <span>Ver planes y precios</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <button type="button" onclick="openDemoModal('ultrapro')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold/60 hover:border-gold hover:bg-gold/10 text-gold font-semibold px-7 py-3.5 rounded-full transition-all active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Probar demo Ultra Pro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Smartphone Mockup -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative animate-float">
+            <div class="absolute -inset-4 bg-gold/15 blur-2xl rounded-[3rem] -z-10"></div>
+
+            <!-- Phone Frame -->
+            <div class="w-[270px] sm:w-[290px] bg-[#1F0B0E] rounded-[2.6rem] p-3 border-[3px] border-gold/40 shadow-2xl">
+              <div class="w-24 h-4 bg-[#1F0B0E] rounded-b-xl mx-auto mb-1 relative z-10 flex items-center justify-center">
+                <div class="w-10 h-1 rounded-full bg-cream/20"></div>
+              </div>
+
+              <div class="bg-cream text-charcoal rounded-[2rem] overflow-hidden relative">
+                <div class="bg-gradient-to-b from-burgundy via-burgundy-light to-burgundy px-5 pt-7 pb-6 text-center text-cream relative">
+                  <div class="text-[10px] tracking-[0.25em] uppercase text-gold/90 font-medium">¡Nos casamos!</div>
+                  <h2 class="font-serif text-3xl font-bold mt-1 leading-none text-cream">Sofía <span class="text-gold italic">&amp;</span> Lucas</h2>
+                  <div class="w-12 h-px bg-gold/60 mx-auto my-3"></div>
+                  <p class="text-[11px] text-cream/85 tracking-wider">20 DE NOVIEMBRE · 21:00 HS</p>
+                </div>
+
+                <div class="p-4 text-center space-y-4">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-burgundy/70 font-semibold mb-2">Faltan</p>
+                    <div id="hero-countdown" class="grid grid-cols-4 gap-1.5">
+                      <div class="bg-white rounded-xl py-2 border border-gold/30 shadow-sm">
+                        <span class="block font-serif text-lg font-bold text-burgundy leading-none" data-unit="days">45</span>
+                        <span class="text-[9px] text-charcoal/60 uppercase">Días</span>
+                      </div>
+                      <div class="bg-white rounded-xl py-2 border border-gold/30 shadow-sm">
+                        <span class="block font-serif text-lg font-bold text-burgundy leading-none" data-unit="hours">12</span>
+                        <span class="text-[9px] text-charcoal/60 uppercase">Hs</span>
+                      </div>
+                      <div class="bg-white rounded-xl py-2 border border-gold/30 shadow-sm">
+                        <span class="block font-serif text-lg font-bold text-burgundy leading-none" data-unit="mins">30</span>
+                        <span class="text-[9px] text-charcoal/60 uppercase">Min</span>
+                      </div>
+                      <div class="bg-white rounded-xl py-2 border border-gold/30 shadow-sm">
+                        <span class="block font-serif text-lg font-bold text-burgundy leading-none" data-unit="secs">09</span>
+                        <span class="text-[9px] text-charcoal/60 uppercase">Seg</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-2xl p-3 border border-gold/25 text-[11px] text-charcoal/80">
+                    <p class="font-semibold text-burgundy">Salón Los Olivos</p>
+                    <p class="text-[10px] mt-0.5">Dress Code: Elegante</p>
+                  </div>
+
+                  <button type="button" onclick="openDemoModal('ultrapro')" class="w-full bg-gold hover:bg-gold-light text-burgundy-dark font-bold text-xs py-3 rounded-full shadow-sm transition-colors">
+                    Ver invitación interactiva
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRUST / QUICK BENEFITS BAR ==================== -->
+    <section class="relative z-10 -mt-12 sm:-mt-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-card border border-gold/25 p-6 sm:p-8 grid sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gold/20">
+        <div class="flex items-center gap-4 sm:justify-center pt-1 sm:pt-0">
+          <div class="w-12 h-12 rounded-2xl bg-burgundy/5 border border-gold/35 flex items-center justify-center text-burgundy shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-burgundy text-sm sm:text-base">Entrega rápida</p>
+            <p class="text-xs sm:text-sm text-charcoal/70">De 24 a 96 hs según tu plan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 sm:justify-center pt-5 sm:pt-0 sm:pl-4">
+          <div class="w-12 h-12 rounded-2xl bg-burgundy/5 border border-gold/35 flex items-center justify-center text-burgundy shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-burgundy text-sm sm:text-base">100% adaptable a celulares</p>
+            <p class="text-xs sm:text-sm text-charcoal/70">Se abre sin instalar apps</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 sm:justify-center pt-5 sm:pt-0 sm:pl-4">
+          <div class="w-12 h-12 rounded-2xl bg-burgundy/5 border border-gold/35 flex items-center justify-center text-burgundy shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-burgundy text-sm sm:text-base">Link único para WhatsApp</p>
+            <p class="text-xs sm:text-sm text-charcoal/70">Reenvialo a todos en 1 clic</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE DEMOS DIFERENCIADAS POR PLAN ==================== -->
+    <section id="modelos" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Compará la experiencia real</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-burgundy mt-2">
+            Mirá cómo se ve en vivo
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-sm sm:text-base">
+            Cada demo refleja <strong>exactamente</strong> las funciones incluidas en su plan. Filtrá por categoría y probalas en el celular interactivo.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="tablist" aria-label="Filtrar demos por plan">
+          <button type="button" data-filter="all" class="filter-tab active px-5 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-white text-burgundy hover:border-burgundy transition-all">
+            Todos
+          </button>
+          <button type="button" data-filter="esencial" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-white text-burgundy hover:border-burgundy transition-all">
+            Plan Esencial
+          </button>
+          <button type="button" data-filter="clasico" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-white text-burgundy hover:border-burgundy transition-all">
+            Plan Clásico
+          </button>
+          <button type="button" data-filter="ultrapro" class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold border border-gold/40 bg-white text-burgundy hover:border-burgundy transition-all">
+            Plan Ultra Pro
+          </button>
+        </div>
+
+        <!-- Demo Cards Grid -->
+        <div class="grid md:grid-cols-3 gap-7" id="demos-grid">
+          <!-- CARD 1: PLAN ESENCIAL -->
+          <article data-plan="esencial" class="demo-card bg-white rounded-3xl overflow-hidden border border-gold/30 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-52 bg-gradient-to-br from-[#2B2625] via-[#403735] to-[#1E1A19] p-6 flex flex-col items-center justify-center text-center text-cream relative">
+              <span class="absolute top-3.5 left-3.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm text-cream border border-white/25 px-3 py-1 rounded-full">
+                Plan Esencial · $35.000
+              </span>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-gold/85 mt-4">Save the Night</span>
+              <h3 class="font-serif text-3xl font-bold mt-1">Camila <span class="text-gold">30</span></h3>
+              <span class="w-10 h-px bg-gold/60 my-2"></span>
+              <span class="text-xs text-cream/80">Cumpleaños / Boda Minimal</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-serif text-2xl font-bold text-burgundy">Esencial Minimal</h4>
+                <p class="text-xs text-charcoal/70 mt-1 mb-4">Directa al punto, rápida y elegante para compartir por WhatsApp.</p>
+                <ul class="space-y-2 text-xs text-charcoal/85">
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Portada + cuenta regresiva en vivo</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Botón a Google Maps + Dress Code</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Confirmación directa por WhatsApp</li>
+                  <li class="flex items-center gap-2 text-charcoal/40"><span class="font-bold">✕</span> Sin música, galería ni mesa de regalos</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openDemoModal('esencial')" class="mt-6 w-full py-3 px-4 rounded-full border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-gold font-semibold text-sm transition-all active:scale-95">
+                Probar demo Esencial
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 2: PLAN CLÁSICO -->
+          <article data-plan="clasico" class="demo-card bg-white rounded-3xl overflow-hidden border-2 border-gold shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col relative">
+            <div class="h-52 bg-gradient-to-br from-[#3D1635] via-[#6B2D5C] to-[#2B0E24] p-6 flex flex-col items-center justify-center text-center text-cream relative">
+              <span class="absolute top-3.5 left-3.5 text-[10px] font-bold uppercase tracking-wider bg-gold text-burgundy-dark px-3 py-1 rounded-full shadow-sm">
+                Plan Clásico · $55.000
+              </span>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-gold/90 mt-4">Mis 15 Años</span>
+              <h3 class="font-serif text-3xl font-bold mt-1 italic">Valentina</h3>
+              <span class="w-10 h-px bg-gold/60 my-2"></span>
+              <span class="text-xs text-cream/80">XV Años Glow / Boda Clásica</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-serif text-2xl font-bold text-burgundy">Clásico Interactivo</h4>
+                <p class="text-xs text-charcoal/70 mt-1 mb-4">El más elegido: suma emoción, música y organización real.</p>
+                <ul class="space-y-2 text-xs text-charcoal/85">
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Todo lo del Plan Esencial</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Música de fondo + Galería/carrusel</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Itinerario horario + Alias/CBU copiable</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Formulario RSVP integrado</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openDemoModal('clasico')" class="mt-6 w-full py-3 px-4 rounded-full bg-burgundy text-gold hover:bg-burgundy-light font-semibold text-sm transition-all active:scale-95">
+                Probar demo Clásico
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 3: PLAN ULTRA PRO -->
+          <article data-plan="ultrapro" class="demo-card bg-white rounded-3xl overflow-hidden border border-gold/30 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-52 bg-gradient-to-br from-burgundy via-burgundy-light to-burgundy-dark p-6 flex flex-col items-center justify-center text-center text-cream relative">
+              <span class="absolute top-3.5 left-3.5 text-[10px] font-bold uppercase tracking-wider bg-gold/20 text-gold border border-gold/50 px-3 py-1 rounded-full">
+                Plan Ultra Pro · $75.000
+              </span>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-gold/90 mt-4">¡Nos casamos!</span>
+              <h3 class="font-serif text-3xl font-bold mt-1">Sofía <span class="text-gold italic">&amp;</span> Lucas</h3>
+              <span class="w-10 h-px bg-gold/60 my-2"></span>
+              <span class="text-xs text-cream/80">Boda Editorial / Evento VIP</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-serif text-2xl font-bold text-burgundy">Ultra Pro VIP</h4>
+                <p class="text-xs text-charcoal/70 mt-1 mb-4">Experiencia inolvidable con regalos interactivos y juegos.</p>
+                <ul class="space-y-2 text-xs text-charcoal/85">
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Todo lo del Plan Clásico</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> <strong>Mesa de Regalos con opciones</strong></li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> RSVP + canción sugerida</li>
+                  <li class="flex items-center gap-2"><span class="text-gold-dark font-bold">✓</span> Mini-trivia + Agregar a Calendar</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openDemoModal('ultrapro')" class="mt-6 w-full py-3 px-4 rounded-full bg-gold hover:bg-gold-light text-burgundy-dark font-bold text-sm transition-all shadow-gold-glow active:scale-95">
+                Probar demo Ultra Pro
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING / PLANES SECTION ==================== -->
+    <section id="planes" class="py-20 sm:py-24 px-4 sm:px-6 bg-white/60 border-y border-gold/20">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Sin suscripciones · Pago único</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-burgundy mt-2">
+            Elegí tu plan ideal
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-sm sm:text-base">
+            Al elegir tu plan completás los datos de tu evento en 1 minuto y podés pagar directo con <strong>Mercado Pago</strong> o <strong>transferencia</strong>.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7 items-stretch">
+          <!-- PLAN ESENCIAL -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-gold/30 shadow-card flex flex-col">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-burgundy">Plan Esencial</h3>
+              <p class="text-sm text-charcoal/70 mt-1">Ideal para algo simple, rápido y elegante.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">$35.000</span>
+                <span class="text-xs font-medium text-charcoal/60 uppercase tracking-wider">Pago único</span>
+              </div>
+              <div class="w-full h-px bg-gold/25 my-6"></div>
+              <ul class="space-y-3 text-sm text-charcoal/85">
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Plantilla web predefinida (cambio de colores y tipografía)</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Cuenta regresiva en tiempo real</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Botón a Google Maps</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Confirmación directa a WhatsApp</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>1 foto de portada + Dress Code + frase</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>1 cambio de datos antes del evento</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Entrega en 24 a 48 hs</strong></span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('esencial')" class="mt-8 w-full inline-flex items-center justify-center bg-burgundy/5 hover:bg-burgundy text-burgundy hover:text-gold border border-burgundy/25 font-bold py-3.5 px-6 rounded-full transition-all active:scale-95">
+              Quiero el Esencial
+            </button>
+          </div>
+
+          <!-- PLAN CLÁSICO (HIGHLIGHTED) -->
+          <div class="bg-burgundy text-cream rounded-3xl p-7 sm:p-8 border-2 border-gold shadow-2xl relative flex flex-col lg:-mt-4 lg:-mb-4">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-burgundy-dark text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-md">
+              Más elegido
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-gold mt-1">Plan Clásico</h3>
+              <p class="text-sm text-cream/80 mt-1">La experiencia completa con música, fotos y RSVP integrado.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-cream">$55.000</span>
+                <span class="text-xs font-medium text-gold/85 uppercase tracking-wider">Pago único</span>
+              </div>
+              <div class="w-full h-px bg-gold/30 my-6"></div>
+              <ul class="space-y-3 text-sm text-cream/90">
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Plantilla web + personalización de paleta, fotos y estilo</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Cuenta regresiva + Google Maps / Waze</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Formulario RSVP integrado</strong> (Google Sheets / Mail)</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Música de fondo con reproductor sutil</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Galería de hasta 8 fotos (carrusel)</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Alias/CBU copiable en 1 clic + Itinerario</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Hasta 2 cambios antes del evento</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong class="text-gold">Entrega en 48 a 72 hs</strong></span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('clasico')" class="mt-8 w-full inline-flex items-center justify-center bg-gold hover:bg-gold-light text-burgundy-dark font-bold py-3.5 px-6 rounded-full shadow-gold-glow transition-all active:scale-95">
+              Quiero el Clásico
+            </button>
+          </div>
+
+          <!-- PLAN ULTRA PRO -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-gold/30 shadow-card flex flex-col">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-burgundy">Plan Ultra Pro</h3>
+              <p class="text-sm text-charcoal/70 mt-1">Diseño a medida, mesa de regalos y juegos interactivos.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-burgundy">$75.000</span>
+                <span class="text-xs font-medium text-charcoal/60 uppercase tracking-wider">Pago único</span>
+              </div>
+              <div class="w-full h-px bg-gold/25 my-6"></div>
+              <ul class="space-y-3 text-sm text-charcoal/85">
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Diseño a medida + animaciones premium</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Todo lo incluido en el Plan Clásico</strong></span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Mesa de regalos con opciones</strong> (luna de miel, cenas, etc.)</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Google Maps integrado + botón de Calendar</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>RSVP avanzado (restricciones, canción sugerida)</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Mini-trivia interactiva + URL personalizada</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-gold-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Cambios ilimitados · <strong>Entrega en 72 a 96 hs</strong></span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOrderModal('ultrapro')" class="mt-8 w-full inline-flex items-center justify-center bg-burgundy/5 hover:bg-burgundy text-burgundy hover:text-gold border border-burgundy/25 font-bold py-3.5 px-6 rounded-full transition-all active:scale-95">
+              Quiero el Ultra Pro
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="como-funciona" class="py-20 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Simple y sin vueltas</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-burgundy mt-2">
+            Cómo funciona
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 relative">
+          <div class="hidden md:block absolute top-8 left-[18%] right-[18%] h-px bg-gold/40 -z-10"></div>
+
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-gold text-burgundy-dark font-serif text-3xl font-bold flex items-center justify-center mx-auto shadow-gold-glow border-4 border-cream">
+              1
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-5">Elegís tu plan y completás el form</h3>
+            <p class="text-sm text-charcoal/75 mt-2 max-w-xs mx-auto">Cargás fecha, lugar, estilo y los extras de tu evento en menos de 1 minuto.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-gold text-burgundy-dark font-serif text-3xl font-bold flex items-center justify-center mx-auto shadow-gold-glow border-4 border-cream">
+              2
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-5">Confirmás el pago</h3>
+            <p class="text-sm text-charcoal/75 mt-2 max-w-xs mx-auto">Abonás con Mercado Pago o transferencia y nos mandás el resumen ya armado por WhatsApp.</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-gold text-burgundy-dark font-serif text-3xl font-bold flex items-center justify-center mx-auto shadow-gold-glow border-4 border-cream">
+              3
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mt-5">Recibís tu link listo</h3>
+            <p class="text-sm text-charcoal/75 mt-2 max-w-xs mx-auto">Te mandamos tu invitación lista para que la reenvíes a todos tus invitados por WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-20 sm:py-24 px-4 sm:px-6 bg-white/60 border-t border-gold/20">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Despejá tus dudas</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-2">
+            Preguntas frecuentes
+          </h2>
+        </div>
+
+        <div class="space-y-3.5" id="faq-container">
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 shadow-sm overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-burgundy hover:bg-cream/60 transition-colors">
+              <span>¿Cómo puedo pagar mi invitación?</span>
+              <span class="faq-icon text-gold-dark text-2xl leading-none transition-transform duration-300 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-charcoal/75 leading-relaxed">
+                Aceptamos <strong>Mercado Pago</strong> (tarjetas de crédito, débito o dinero en cuenta) y <strong>transferencia bancaria directa sin comisión</strong>. Al completar el formulario de tu plan vas a ver ambas opciones al instante.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 shadow-sm overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-burgundy hover:bg-cream/60 transition-colors">
+              <span>¿Cuánto tiempo dura el link activo?</span>
+              <span class="faq-icon text-gold-dark text-2xl leading-none transition-transform duration-300 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-charcoal/75 leading-relaxed">
+                Tu invitación queda activa desde que te la entregamos hasta <strong>1 mes después del evento</strong>, con opción de extenderlo si querés guardarlo de recuerdo.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 shadow-sm overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-burgundy hover:bg-cream/60 transition-colors">
+              <span>¿Puedo cambiar algún dato después de hecha?</span>
+              <span class="faq-icon text-gold-dark text-2xl leading-none transition-transform duration-300 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-charcoal/75 leading-relaxed">
+                ¡Sí! Según la cantidad de cambios de tu plan (1 cambio en el Esencial, hasta 2 en el Clásico e ilimitados en el Ultra Pro), actualizamos el horario, salón o cualquier detalle sin cambiar tu link.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 shadow-sm overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-burgundy hover:bg-cream/60 transition-colors">
+              <span>¿Funciona en cualquier celular?</span>
+              <span class="faq-icon text-gold-dark text-2xl leading-none transition-transform duration-300 shrink-0">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-charcoal/75 leading-relaxed">
+                Sí, funciona en Android, iPhone y computadoras. Tus invitados no necesitan descargar ninguna app: se abre directo en el navegador al tocar el link desde WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-burgundy-dark text-cream pt-14 pb-10 px-4 sm:px-6 border-t border-gold/20">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+      <div class="flex items-center gap-3">
+        <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 25L32 10L54 25" stroke="#E2BE84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 31V19H47V31" fill="#420E13" stroke="#FAF7F2" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M24 27L30 22L36 25L45 17" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="15.5" r="2.2" fill="#420E13" stroke="#FAF7F2" stroke-width="1.8"/>
+          <path d="M32 28C32 30.8 33.2 32 36 32C33.2 32 32 33.2 32 36C32 33.2 30.8 32 28 32C30.8 32 32 30.8 32 28Z" fill="#E2BE84"/>
+          <rect x="10" y="25" width="44" height="27" rx="3" stroke="#E2BE84" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M10 26L32 41L54 26" stroke="#E2BE84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 51L25 36.5" stroke="#E2BE84" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M54 51L39 36.5" stroke="#E2BE84" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="text-left leading-tight">
+          <span class="block font-serif text-xl font-bold tracking-wider text-gold">TU SOBRE DIGITAL</span>
+          <span class="block text-[10px] tracking-[0.22em] uppercase text-cream/70">Invitaciones web &amp; eventos</span>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-cream/85">
+        <a id="footer-ig" href="https://instagram.com/tusobredigital" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+          <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.75 2a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>
+          <span>@tusobredigital</span>
+        </a>
+        <a id="footer-tt" href="https://tiktok.com/@tusobredigital" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+          <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          <span>@tusobredigital</span>
+        </a>
+        <a href="#" data-wa-msg="¡Hola! Quiero hacer una consulta sobre las invitaciones de Tu Sobre Digital." class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+          <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.42 1.28-1.95 1.36-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.66-.62-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z"/></svg>
+          <span id="footer-wa-display">+54 9 358 481-8813</span>
+        </a>
+      </div>
+
+      <div class="w-full max-w-md h-px bg-gold/15 my-8"></div>
+      <p class="text-xs text-cream/55">© 2026 Tu Sobre Digital. Hecho con dedicación en Argentina.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 group flex items-center gap-3">
+    <span class="hidden sm:block bg-white text-burgundy text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg border border-gold/30 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all pointer-events-none">
+      ¡Consultanos por tu invitación!
+    </span>
+    <a href="#" data-wa-msg="¡Hola! Vengo de la web de Tu Sobre Digital y quiero consultar por una invitación web ✨" aria-label="Consultanos por WhatsApp" class="wa-pulse w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white border-2 border-gold shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.42 1.28-1.95 1.36-.5.08-1.13.11-1.82-.11-.42-.14-.96-.32-1.66-.62-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z"/></svg>
+    </a>
+  </div>
+
+  <!-- ==================== INTERACTIVE DEMO MODAL (DIFERENCIADO POR PLAN) ==================== -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-dark/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="relative w-full max-w-[360px] bg-[#1F0B0E] rounded-[2.6rem] p-3 border-[3px] border-gold/60 shadow-2xl">
+      <!-- Close button -->
+      <button type="button" onclick="closeDemoModal()" aria-label="Cerrar demo" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-gold text-burgundy-dark font-bold shadow-lg flex items-center justify-center hover:bg-gold-light transition-colors z-20">
+        ✕
+      </button>
+
+      <!-- Phone Screen -->
+      <div class="bg-cream text-charcoal rounded-[2rem] overflow-hidden max-h-[84vh] flex flex-col">
+        <!-- Mini bar inside demo -->
+        <div class="bg-burgundy-dark text-cream px-4 py-2 flex items-center justify-between gap-2 border-b border-gold/30 shrink-0">
+          <span id="demo-plan-badge" class="text-[10px] font-bold uppercase tracking-wider text-gold">Plan Ultra Pro · $75.000</span>
+          <button type="button" id="demo-cta-btn" class="text-[11px] font-bold bg-gold hover:bg-gold-light text-burgundy-dark px-3 py-1 rounded-full transition-colors">
+            Quiero un diseño así
+          </button>
+        </div>
+
+        <!-- Scrollable Invitation Content -->
+        <div class="custom-scroll overflow-y-auto flex-1">
+          <!-- Dynamic Header -->
+          <div id="demo-header" class="bg-gradient-to-b from-burgundy via-burgundy-light to-burgundy px-5 pt-8 pb-7 text-center text-cream relative">
+            <span id="demo-eyebrow" class="text-[10px] tracking-[0.28em] uppercase text-gold/90 font-semibold">¡Nos casamos!</span>
+            <h3 id="demo-modal-title" class="font-serif text-4xl font-bold mt-1.5 leading-tight">Sofía &amp; Lucas</h3>
+            <div class="w-12 h-px bg-gold/60 mx-auto my-3"></div>
+            <p id="demo-date-text" class="text-xs tracking-widest uppercase text-cream/85">20 de Noviembre · 21:00 hs</p>
+
+            <!-- Music Toggle (Clásico & Ultra Pro) -->
+            <div id="demo-music-wrap" class="mt-4">
+              <button type="button" onclick="toggleDemoMusic()" class="inline-flex items-center gap-2 bg-black/25 hover:bg-black/40 border border-gold/40 text-gold text-[11px] font-semibold px-3.5 py-1.5 rounded-full transition-all">
+                <span id="demo-music-icon">▶</span>
+                <span id="demo-music-label">Reproducir canción</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Body Sections -->
+          <div class="p-4 sm:p-5 space-y-5 text-center">
+            <!-- Quote -->
+            <p id="demo-quote" class="font-serif italic text-base text-burgundy/90 leading-snug"></p>
+
+            <!-- Countdown (All plans) -->
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal/60 font-bold mb-2">Falta muy poco</p>
+              <div id="demo-countdown" class="grid grid-cols-4 gap-2">
+                <div class="bg-white rounded-xl py-2.5 border border-gold/30 shadow-sm">
+                  <span class="block font-serif text-xl font-bold text-burgundy leading-none" data-unit="days">--</span>
+                  <span class="text-[9px] text-charcoal/60 uppercase">Días</span>
+                </div>
+                <div class="bg-white rounded-xl py-2.5 border border-gold/30 shadow-sm">
+                  <span class="block font-serif text-xl font-bold text-burgundy leading-none" data-unit="hours">--</span>
+                  <span class="text-[9px] text-charcoal/60 uppercase">Hs</span>
+                </div>
+                <div class="bg-white rounded-xl py-2.5 border border-gold/30 shadow-sm">
+                  <span class="block font-serif text-xl font-bold text-burgundy leading-none" data-unit="mins">--</span>
+                  <span class="text-[9px] text-charcoal/60 uppercase">Min</span>
+                </div>
+                <div class="bg-white rounded-xl py-2.5 border border-gold/30 shadow-sm">
+                  <span class="block font-serif text-xl font-bold text-burgundy leading-none" data-unit="secs">--</span>
+                  <span class="text-[9px] text-charcoal/60 uppercase">Seg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Place, Maps & Dress Code (All plans) -->
+            <div class="bg-white rounded-2xl p-4 border border-gold/25 space-y-2 text-xs">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px]">Lugar &amp; Dress Code</p>
+              <p id="demo-place" class="font-semibold text-sm text-charcoal"></p>
+              <p id="demo-dress" class="text-charcoal/70"></p>
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button type="button" onclick="showToast('Abriendo ubicación en Google Maps...')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream border border-gold/40 text-burgundy font-semibold text-[11px] hover:bg-gold/20 transition-colors">
+                  📍 Ver en Maps
+                </button>
+                <button id="demo-calendar-btn" type="button" onclick="showToast('Evento agregado a tu Google Calendar')" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-burgundy text-gold font-semibold text-[11px] hover:bg-burgundy-light transition-colors">
+                  📅 Agendar
+                </button>
+              </div>
+            </div>
+
+            <!-- Itinerario (Clásico & Ultra Pro) -->
+            <div id="demo-itinerary-section" class="bg-white rounded-2xl p-4 border border-gold/25 text-left space-y-2.5 hidden">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px] text-center">Itinerario</p>
+              <div class="flex items-center justify-between text-xs border-b border-gold/15 pb-1.5">
+                <span class="font-semibold text-burgundy">21:00 hs</span>
+                <span class="text-charcoal/80">Recepción y bienvenida</span>
+              </div>
+              <div class="flex items-center justify-between text-xs border-b border-gold/15 pb-1.5">
+                <span class="font-semibold text-burgundy">22:15 hs</span>
+                <span class="text-charcoal/80">Cena principal</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-burgundy">00:30 hs</span>
+                <span class="text-charcoal/80">¡Fiesta y barra libre!</span>
+              </div>
+            </div>
+
+            <!-- Galería / Carrusel (Clásico & Ultra Pro) -->
+            <div id="demo-gallery-section" class="bg-white rounded-2xl p-4 border border-gold/25 space-y-2.5 hidden">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px]">Galería de fotos</p>
+              <div class="relative rounded-xl overflow-hidden h-32 bg-cream border border-gold/25 flex items-center justify-center">
+                <div id="demo-slide-visual" class="w-full h-full flex flex-col items-center justify-center p-4 text-center transition-all">
+                  <span class="text-2xl mb-1" id="demo-slide-emoji">✨</span>
+                  <span class="font-serif text-lg font-bold text-burgundy" id="demo-slide-caption">Nuestra historia</span>
+                </div>
+                <button type="button" onclick="changeDemoSlide(-1)" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-burgundy text-xs font-bold shadow">‹</button>
+                <button type="button" onclick="changeDemoSlide(1)" aria-label="Siguiente foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-burgundy text-xs font-bold shadow">›</button>
+              </div>
+              <p class="text-[10px] text-charcoal/55" id="demo-slide-counter">Foto 1 de 3 (carrusel interactivo)</p>
+            </div>
+
+            <!-- Mesa de Regalos Simple (Clásico only) -->
+            <div id="demo-gift-simple-section" class="bg-white rounded-2xl p-4 border border-gold/25 space-y-2 hidden">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px]">Mesa de regalos</p>
+              <p class="text-[11px] text-charcoal/75">Si querés hacernos un regalo, podés copiar nuestro alias:</p>
+              <p id="demo-alias-simple" class="font-mono text-xs font-bold text-burgundy bg-cream py-1.5 px-3 rounded-lg border border-gold/30 select-all">
+                valen.mis15.fiesta
+              </p>
+              <button type="button" onclick="copyTextValue(document.getElementById('demo-alias-simple').textContent.trim(), 'Alias copiado')" class="w-full py-2 rounded-full border border-gold-dark/50 text-burgundy hover:bg-gold/20 text-xs font-semibold transition-colors">
+                Copiar Alias CBU
+              </button>
+            </div>
+
+            <!-- Mesa de Regalos con Opciones (Ultra Pro only) -->
+            <div id="demo-gift-pro-section" class="bg-white rounded-2xl p-4 border border-gold/35 space-y-3 hidden text-left">
+              <div class="text-center">
+                <p class="font-bold text-burgundy uppercase tracking-wider text-[10px]">Mesa de regalos interactiva</p>
+                <p class="text-[11px] text-charcoal/70 mt-0.5">Elegí una experiencia para regalarnos:</p>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 bg-cream rounded-xl p-2.5 border border-gold/25">
+                  <div>
+                    <p class="text-xs font-bold text-burgundy">✈️ Aporte para la Luna de Miel</p>
+                    <p class="text-[11px] text-charcoal/70">$25.000</p>
+                  </div>
+                  <button type="button" onclick="copyTextValue('sofia.y.lucas.boda', '¡Alias copiado para regalar Luna de Miel ($25.000)!')" class="px-3 py-1.5 rounded-full bg-gold hover:bg-gold-light text-burgundy-dark font-bold text-[10px] shrink-0">
+                    Regalar
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-cream rounded-xl p-2.5 border border-gold/25">
+                  <div>
+                    <p class="text-xs font-bold text-burgundy">🍷 Cena romántica</p>
+                    <p class="text-[11px] text-charcoal/70">$15.000</p>
+                  </div>
+                  <button type="button" onclick="copyTextValue('sofia.y.lucas.boda', '¡Alias copiado para regalar Cena romántica ($15.000)!')" class="px-3 py-1.5 rounded-full bg-gold hover:bg-gold-light text-burgundy-dark font-bold text-[10px] shrink-0">
+                    Regalar
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-cream rounded-xl p-2.5 border border-gold/25">
+                  <div>
+                    <p class="text-xs font-bold text-burgundy">🥂 Brindis especial</p>
+                    <p class="text-[11px] text-charcoal/70">$10.000</p>
+                  </div>
+                  <button type="button" onclick="copyTextValue('sofia.y.lucas.boda', '¡Alias copiado para regalar Brindis especial ($10.000)!')" class="px-3 py-1.5 rounded-full bg-gold hover:bg-gold-light text-burgundy-dark font-bold text-[10px] shrink-0">
+                    Regalar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini-Trivia (Ultra Pro only) -->
+            <div id="demo-trivia-section" class="bg-white rounded-2xl p-4 border border-gold/25 space-y-2.5 hidden">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px]">Mini-trivia para invitados</p>
+              <p class="text-xs font-semibold text-charcoal">¿Dónde fue nuestra primera cita?</p>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button type="button" onclick="answerDemoTrivia(false)" class="text-xs py-2 px-3 rounded-xl bg-cream border border-gold/30 hover:border-burgundy transition-colors">En un cine</button>
+                <button type="button" onclick="answerDemoTrivia(true)" class="text-xs py-2 px-3 rounded-xl bg-cream border border-gold/30 hover:border-burgundy transition-colors">En un café del centro ☕</button>
+              </div>
+              <p id="demo-trivia-result" class="text-[11px] font-semibold hidden"></p>
+            </div>
+
+            <!-- RSVP: Esencial (Botón directo WhatsApp) -->
+            <div id="demo-rsvp-esencial" class="hidden">
+              <button type="button" onclick="showToast('Abriendo WhatsApp con mensaje de confirmación...')" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm py-3 rounded-full shadow-md transition-all active:scale-95">
+                Confirmar por WhatsApp
+              </button>
+            </div>
+
+            <!-- RSVP: Clásico / Ultra Pro (Formulario integrado) -->
+            <div id="demo-rsvp-form" class="bg-white rounded-2xl p-4 border border-gold/30 space-y-2.5 text-left hidden">
+              <p class="font-bold text-burgundy uppercase tracking-wider text-[10px] text-center">Confirmar asistencia</p>
+              <input type="text" placeholder="Tu nombre y apellido" class="w-full text-xs px-3 py-2 rounded-xl border border-gold/40 bg-cream/60 focus:outline-none focus:border-burgundy" />
+              <input id="demo-rsvp-song" type="text" placeholder="¿Qué canción no puede faltar?" class="w-full text-xs px-3 py-2 rounded-xl border border-gold/40 bg-cream/60 focus:outline-none focus:border-burgundy hidden" />
+              <button type="button" onclick="showToast('¡Asistencia confirmada! (Se guarda en tu Google Sheets)')" class="w-full bg-burgundy hover:bg-burgundy-light text-gold font-bold text-xs py-3 rounded-full shadow-sm transition-all active:scale-95">
+                Enviar confirmación
+              </button>
+            </div>
+
+            <p class="text-[10px] text-charcoal/50 pb-1">Vista previa interactiva · Tu Sobre Digital</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE PEDIDO INTELIGENTE ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-dark/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="relative w-full max-w-lg bg-cream text-charcoal rounded-3xl border-2 border-gold/60 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Header -->
+      <div class="bg-burgundy text-cream px-6 py-4 flex items-center justify-between border-b border-gold/30 shrink-0">
+        <div>
+          <span id="order-plan-label" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Plan Clásico · $55.000</span>
+          <h3 id="order-modal-title" class="font-serif text-2xl font-bold leading-tight">Completá los datos de tu evento</h3>
+        </div>
+        <button type="button" onclick="closeOrderModal()" aria-label="Cerrar formulario" class="w-8 h-8 rounded-full bg-gold/20 hover:bg-gold text-gold hover:text-burgundy-dark font-bold flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- STEP 1: FORM -->
+      <form id="order-form" class="custom-scroll overflow-y-auto p-6 space-y-4 flex-1">
+        <!-- Plan selector (permite cambiar de plan si el usuario quiere) -->
+        <div>
+          <label for="order-plan-select" class="block text-xs font-bold text-burgundy uppercase tracking-wider mb-1.5">Plan seleccionado</label>
+          <select id="order-plan-select" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/50 text-sm font-semibold text-burgundy focus:outline-none focus:border-burgundy">
+            <option value="esencial">Plan Esencial — $35.000</option>
+            <option value="clasico">Plan Clásico — $55.000 (Más elegido)</option>
+            <option value="ultrapro">Plan Ultra Pro — $75.000</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="order-event-type" class="block text-xs font-semibold text-charcoal/80 mb-1">Tipo de evento *</label>
+            <select id="order-event-type" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy">
+              <option value="Boda">Boda</option>
+              <option value="15 Años">15 Años</option>
+              <option value="Bautismo">Bautismo</option>
+              <option value="Cumpleaños">Cumpleaños</option>
+              <option value="Otro">Otro evento</option>
+            </select>
+          </div>
+          <div>
+            <label for="order-names" class="block text-xs font-semibold text-charcoal/80 mb-1">Nombre / Pareja *</label>
+            <input id="order-names" type="text" required placeholder="Ej: Sofía y Lucas" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="order-datetime" class="block text-xs font-semibold text-charcoal/80 mb-1">Fecha y hora *</label>
+            <input id="order-datetime" type="text" required placeholder="Ej: 20/11/2026 21:00 hs" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+          <div>
+            <label for="order-phone" class="block text-xs font-semibold text-charcoal/80 mb-1">Tu WhatsApp *</label>
+            <input id="order-phone" type="tel" required placeholder="Ej: 358 4123456" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+        </div>
+
+        <div>
+          <label for="order-place" class="block text-xs font-semibold text-charcoal/80 mb-1">Lugar / Dirección (o link de Maps) *</label>
+          <input id="order-place" type="text" required placeholder="Ej: Salón Los Olivos, Av. San Martín 123" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+        </div>
+
+        <div>
+          <label for="order-style" class="block text-xs font-semibold text-charcoal/80 mb-1">Estilo / colores preferidos</label>
+          <input id="order-style" type="text" placeholder="Ej: Bordó y dorado, minimalista, tonos pastel..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+        </div>
+
+        <!-- Campos dinámicos: Clásico & Ultra Pro -->
+        <div id="extra-clasico-fields" class="space-y-3.5 pt-3 border-t border-gold/30">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Extras del Plan Clásico / Ultra Pro</p>
+          <div>
+            <label for="order-song" class="block text-xs font-semibold text-charcoal/80 mb-1">Canción deseada para música de fondo</label>
+            <input id="order-song" type="text" placeholder="Ej: Perfect - Ed Sheeran" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+          <div>
+            <label for="order-alias" class="block text-xs font-semibold text-charcoal/80 mb-1">Alias / CBU para mesa de regalos</label>
+            <input id="order-alias" type="text" placeholder="Ej: sofia.y.lucas.boda" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+          <div>
+            <label for="order-itinerary" class="block text-xs font-semibold text-charcoal/80 mb-1">Itinerario / Dress Code</label>
+            <input id="order-itinerary" type="text" placeholder="Ej: Elegante · 21hs recepción, 22hs cena" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+        </div>
+
+        <!-- Campos dinámicos: Ultra Pro -->
+        <div id="extra-ultrapro-fields" class="space-y-3.5 pt-3 border-t border-gold/30 hidden">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Exclusivos del Plan Ultra Pro</p>
+          <div>
+            <label for="order-gifts" class="block text-xs font-semibold text-charcoal/80 mb-1">Opciones de regalos sugeridos</label>
+            <textarea id="order-gifts" rows="2" placeholder="Ej: Luna de miel $25.000, Cena romántica $15.000..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy"></textarea>
+          </div>
+          <div>
+            <label for="order-trivia" class="block text-xs font-semibold text-charcoal/80 mb-1">Pregunta para la mini-trivia</label>
+            <input id="order-trivia" type="text" placeholder="Ej: ¿Dónde nos conocimos? (y la respuesta correcta)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full mt-2 bg-burgundy hover:bg-burgundy-light text-gold font-bold py-3.5 px-6 rounded-full shadow-lg transition-all active:scale-95">
+          Continuar al pago →
+        </button>
+      </form>
+
+      <!-- STEP 2: PAYMENT & WHATSAPP CONFIRMATION -->
+      <div id="order-success" class="hidden custom-scroll overflow-y-auto p-6 space-y-5 flex-1 text-center">
+        <div class="w-14 h-14 rounded-full bg-gold/25 border border-gold text-burgundy text-2xl flex items-center justify-center mx-auto">
+          ✨
+        </div>
+        <div>
+          <h4 class="font-serif text-3xl font-bold text-burgundy">¡Pedido casi listo!</h4>
+          <p class="text-sm text-charcoal/75 mt-1">
+            Elegiste el <strong id="summary-plan-name">Plan Clásico</strong> (<strong id="summary-plan-price">$55.000</strong>). Elegí cómo abonar y envianos el resumen:
+          </p>
+        </div>
+
+        <!-- Mercado Pago Primary Button -->
+        <button id="mp-pay-btn" type="button" onclick="handleMercadoPago()" class="w-full bg-[#009EE3] hover:bg-[#0089c7] text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95">
+          Pagar con Mercado Pago
+        </button>
+        <p id="mp-fallback-note" class="hidden text-xs text-burgundy bg-gold/20 border border-gold/40 rounded-xl px-3 py-2">
+          El link automático de Mercado Pago aún no está configurado. Podés abonar por <strong>transferencia</strong> acá abajo o pedir el link de pago por WhatsApp.
+        </p>
+
+        <!-- Transfer Alias Box -->
+        <div class="bg-white rounded-2xl p-4 border border-gold/35 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Transferencia directa (sin comisión)</p>
+          <p id="checkout-alias" class="font-mono text-sm font-bold text-burgundy bg-cream py-2 px-3 rounded-xl border border-gold/30 select-all">
+            tu.sobre.digital
+          </p>
+          <button type="button" onclick="copyCheckoutAlias()" class="w-full py-2 rounded-full border border-gold-dark/60 text-burgundy hover:bg-gold/20 text-xs font-semibold transition-colors">
+            Copiar Alias CBU
+          </button>
+        </div>
+
+        <!-- Send everything via WhatsApp -->
+        <a id="order-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-all active:scale-95">
+          <span>Enviar datos y comprobante por WhatsApp</span>
+        </a>
+
+        <button type="button" onclick="resetOrderModalToForm()" class="text-xs font-semibold text-burgundy/70 hover:text-burgundy underline">
+          ← Modificar datos del formulario
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] bg-burgundy text-gold border border-gold/50 px-5 py-2.5 rounded-full shadow-2xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 text-center max-w-[90vw]">
+    ¡Listo!
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN DE LA MARCA (Editá tus datos fácilmente acá)
+    // =========================================================
+    const BRAND_CONFIG = {
+      whatsappNumber: '5493584818813',
+      whatsappDisplay: '+54 9 358 481-8813',
+      instagramHandle: 'tusobredigital',
+      tiktokHandle: 'tusobredigital',
+      transferAlias: 'tu.sobre.digital', // <-- Reemplazá por tu Alias o CBU real
+      // Pegá aquí tus links de cobro de Mercado Pago cuando los crees:
+      mpLinks: {
+        esencial: '', // ej: 'https://mpago.la/XXXXXXX'
+        clasico: '',  // ej: 'https://mpago.la/YYYYYYY'
+        ultrapro: '', // ej: 'https://mpago.la/ZZZZZZZ'
+      },
+    };
+
+    const PLAN_META = {
+      esencial: { name: 'Plan Esencial', price: '$35.000' },
+      clasico: { name: 'Plan Clásico', price: '$55.000' },
+      ultrapro: { name: 'Plan Ultra Pro', price: '$75.000' },
+    };
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-wa-msg]').forEach((el) => {
+        el.setAttribute('href', buildWhatsAppUrl(el.getAttribute('data-wa-msg')));
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      const footerIg = document.getElementById('footer-ig');
+      const footerTt = document.getElementById('footer-tt');
+      const footerWa = document.getElementById('footer-wa-display');
+      const checkoutAlias = document.getElementById('checkout-alias');
+      if (footerIg) footerIg.href = `https://instagram.com/${BRAND_CONFIG.instagramHandle}`;
+      if (footerTt) footerTt.href = `https://tiktok.com/@${BRAND_CONFIG.tiktokHandle}`;
+      if (footerWa) footerWa.textContent = BRAND_CONFIG.whatsappDisplay;
+      if (checkoutAlias) checkoutAlias.textContent = BRAND_CONFIG.transferAlias;
+
+      startCountdowns();
+    });
+
+    // =========================================================
+    // MENÚ MÓVIL
+    // =========================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? true : !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // =========================================================
+    // FILTRO DE DEMOS POR PLAN
+    // =========================================================
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        document.querySelectorAll('.demo-card').forEach((card) => {
+          const plan = card.getAttribute('data-plan');
+          const show = filter === 'all' || plan === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // =========================================================
+    // ACORDEÓN FAQ
+    // =========================================================
+    document.querySelectorAll('.faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // =========================================================
+    // TOAST NOTIFICATION & COPY HELPER
+    // =========================================================
+    let toastTimer;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2700);
+    }
+
+    function copyTextValue(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || `¡"${text}" copiado!`);
+      } catch (err) {
+        showToast('Listo para copiar');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // =========================================================
+    // CUENTA REGRESIVA EN VIVO
+    // =========================================================
+    const targetEventDate = new Date(Date.now() + 45 * 24 * 60 * 60 * 1000 + 12 * 3600 * 1000);
+
+    function updateCountdownElement(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const diff = Math.max(0, targetEventDate - new Date());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      el.querySelector('[data-unit="days"]').textContent = String(days).padStart(2, '0');
+      el.querySelector('[data-unit="hours"]').textContent = String(hours).padStart(2, '0');
+      el.querySelector('[data-unit="mins"]').textContent = String(mins).padStart(2, '0');
+      el.querySelector('[data-unit="secs"]').textContent = String(secs).padStart(2, '0');
+    }
+
+    function startCountdowns() {
+      updateCountdownElement('hero-countdown');
+      updateCountdownElement('demo-countdown');
+      setInterval(() => {
+        updateCountdownElement('hero-countdown');
+        updateCountdownElement('demo-countdown');
+      }, 1000);
+    }
+
+    // =========================================================
+    // DEMOS INTERACTIVAS DIFERENCIADAS POR PLAN
+    // =========================================================
+    const DEMOS = {
+      esencial: {
+        badge: 'Plan Esencial · $35.000',
+        eyebrow: 'Save the Night',
+        title: 'Camila 30',
+        date: '18 de Diciembre · 22:00 hs',
+        quote: '"Brindemos por lo vivido y por todo lo increíble que está por venir."',
+        place: 'Terraza del Parque',
+        dress: 'Dress Code: Total Black & Gold',
+        gradient: 'from-[#2B2625] via-[#403735] to-[#1E1A19]',
+        features: { music: false, gallery: false, itinerary: false, giftSimple: false, giftPro: false, trivia: false, calendar: false, rsvpForm: false },
+      },
+      clasico: {
+        badge: 'Plan Clásico · $55.000',
+        eyebrow: 'Mis 15 Años',
+        title: 'Valentina',
+        date: '14 de Febrero · 21:30 hs',
+        quote: '"Una noche mágica para celebrar, bailar y guardar recuerdos para siempre."',
+        place: 'Estancia La Aurora',
+        dress: 'Dress Code: Elegante Sport / Brillos',
+        gradient: 'from-[#3D1635] via-[#6B2D5C] to-[#2B0E24]',
+        features: { music: true, gallery: true, itinerary: true, giftSimple: true, giftPro: false, trivia: false, calendar: false, rsvpForm: true, rsvpSong: false },
+      },
+      ultrapro: {
+        badge: 'Plan Ultra Pro · $75.000',
+        eyebrow: '¡Nos casamos!',
+        title: 'Sofía & Lucas',
+        date: '20 de Noviembre · 21:00 hs',
+        quote: '"Los mejores momentos de la vida se comparten con las personas que queremos."',
+        place: 'Salón Los Olivos',
+        dress: 'Dress Code: Elegante',
+        gradient: 'from-burgundy via-burgundy-light to-burgundy',
+        features: { music: true, gallery: true, itinerary: true, giftSimple: false, giftPro: true, trivia: true, calendar: true, rsvpForm: true, rsvpSong: true },
+      },
+    };
+
+    const DEMO_SLIDES = [
+      { emoji: '✨', caption: 'Nuestra historia' },
+      { emoji: '📸', caption: 'Sesión de fotos' },
+      { emoji: '🥂', caption: '¡Te esperamos!' },
+    ];
+    let currentSlideIdx = 0;
+    let demoMusicPlaying = false;
+
+    function changeDemoSlide(dir) {
+      currentSlideIdx = (currentSlideIdx + dir + DEMO_SLIDES.length) % DEMO_SLIDES.length;
+      const slide = DEMO_SLIDES[currentSlideIdx];
+      document.getElementById('demo-slide-emoji').textContent = slide.emoji;
+      document.getElementById('demo-slide-caption').textContent = slide.caption;
+      document.getElementById('demo-slide-counter').textContent = `Foto ${currentSlideIdx + 1} de ${DEMO_SLIDES.length} (carrusel interactivo)`;
+    }
+
+    function openDemoModal(planKey) {
+      const data = DEMOS[planKey] || DEMOS.ultrapro;
+      const f = data.features;
+
+      document.getElementById('demo-plan-badge').textContent = data.badge;
+      document.getElementById('demo-cta-btn').onclick = () => {
+        closeDemoModal();
+        openOrderModal(planKey);
+      };
+
+      const header = document.getElementById('demo-header');
+      header.className = `bg-gradient-to-b ${data.gradient} px-5 pt-8 pb-7 text-center text-cream relative`;
+      document.getElementById('demo-eyebrow').textContent = data.eyebrow;
+      document.getElementById('demo-modal-title').textContent = data.title;
+      document.getElementById('demo-date-text').textContent = data.date;
+      document.getElementById('demo-quote').textContent = data.quote;
+      document.getElementById('demo-place').textContent = data.place;
+      document.getElementById('demo-dress').textContent = data.dress;
+
+      // Toggle features per plan
+      document.getElementById('demo-music-wrap').classList.toggle('hidden', !f.music);
+      document.getElementById('demo-calendar-btn').classList.toggle('hidden', !f.calendar);
+      document.getElementById('demo-itinerary-section').classList.toggle('hidden', !f.itinerary);
+      document.getElementById('demo-gallery-section').classList.toggle('hidden', !f.gallery);
+      document.getElementById('demo-gift-simple-section').classList.toggle('hidden', !f.giftSimple);
+      document.getElementById('demo-gift-pro-section').classList.toggle('hidden', !f.giftPro);
+      document.getElementById('demo-trivia-section').classList.toggle('hidden', !f.trivia);
+      document.getElementById('demo-rsvp-esencial').classList.toggle('hidden', f.rsvpForm);
+      document.getElementById('demo-rsvp-form').classList.toggle('hidden', !f.rsvpForm);
+      document.getElementById('demo-rsvp-song').classList.toggle('hidden', !f.rsvpSong);
+
+      // Reset mini states
+      demoMusicPlaying = false;
+      document.getElementById('demo-music-icon').textContent = '▶';
+      document.getElementById('demo-music-label').textContent = 'Reproducir canción';
+      currentSlideIdx = 0;
+      changeDemoSlide(0);
+      document.getElementById('demo-trivia-result').classList.add('hidden');
+
+      const modal = document.getElementById('demo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('demo-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'demo-modal') closeDemoModal();
+    });
+
+    function toggleDemoMusic() {
+      demoMusicPlaying = !demoMusicPlaying;
+      document.getElementById('demo-music-icon').textContent = demoMusicPlaying ? '❚❚' : '▶';
+      document.getElementById('demo-music-label').textContent = demoMusicPlaying ? 'Sonando (demo)...' : 'Reproducir canción';
+      showToast(demoMusicPlaying ? '♪ Música de fondo activada' : 'Música en pausa');
+    }
+
+    function answerDemoTrivia(isCorrect) {
+      const res = document.getElementById('demo-trivia-result');
+      res.classList.remove('hidden', 'text-green-700', 'text-burgundy');
+      if (isCorrect) {
+        res.textContent = '¡Correcto! ¡Nos conocés súper bien! 🎉';
+        res.classList.add('text-green-700');
+      } else {
+        res.textContent = '¡Casi! Fue en un café del centro ☕';
+        res.classList.add('text-burgundy');
+      }
+    }
+
+    // =========================================================
+    // MODAL DE PEDIDO INTELIGENTE + PAGO
+    // =========================================================
+    let currentOrderPlan = 'clasico';
+    const orderPlanSelect = document.getElementById('order-plan-select');
+
+    function syncOrderFormFields(planKey) {
+      currentOrderPlan = planKey;
+      const meta = PLAN_META[planKey] || PLAN_META.clasico;
+      orderPlanSelect.value = planKey;
+      document.getElementById('order-plan-label').textContent = `${meta.name} · ${meta.price}`;
+
+      const isClasicoOrPro = planKey === 'clasico' || planKey === 'ultrapro';
+      const isPro = planKey === 'ultrapro';
+      document.getElementById('extra-clasico-fields').classList.toggle('hidden', !isClasicoOrPro);
+      document.getElementById('extra-ultrapro-fields').classList.toggle('hidden', !isPro);
+    }
+
+    orderPlanSelect.addEventListener('change', (e) => {
+      syncOrderFormFields(e.target.value);
+    });
+
+    function openOrderModal(planKey) {
+      syncOrderFormFields(planKey || 'clasico');
+      resetOrderModalToForm();
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('order-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'order-modal') closeOrderModal();
+    });
+
+    function resetOrderModalToForm() {
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      document.getElementById('mp-fallback-note').classList.add('hidden');
+    }
+
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const meta = PLAN_META[currentOrderPlan] || PLAN_META.clasico;
+
+      const eventType = document.getElementById('order-event-type').value;
+      const names = document.getElementById('order-names').value.trim();
+      const datetime = document.getElementById('order-datetime').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const place = document.getElementById('order-place').value.trim();
+      const style = document.getElementById('order-style').value.trim() || 'A definir';
+
+      let messageLines = [
+        `¡Hola Tu Sobre Digital! ✨ Quiero encargar mi invitación:`,
+        ``,
+        `📌 *Plan:* ${meta.name} (${meta.price})`,
+        `🎉 *Evento:* ${eventType}`,
+        `👤 *Nombre/Pareja:* ${names}`,
+        `📅 *Fecha y hora:* ${datetime}`,
+        `📍 *Lugar:* ${place}`,
+        `🎨 *Estilo/colores:* ${style}`,
+        `📱 *Mi WhatsApp:* ${phone}`,
+      ];
+
+      if (currentOrderPlan === 'clasico' || currentOrderPlan === 'ultrapro') {
+        const song = document.getElementById('order-song').value.trim();
+        const alias = document.getElementById('order-alias').value.trim();
+        const itinerary = document.getElementById('order-itinerary').value.trim();
+        if (song) messageLines.push(`🎵 *Canción:* ${song}`);
+        if (alias) messageLines.push(`💳 *Alias/CBU regalos:* ${alias}`);
+        if (itinerary) messageLines.push(`🕒 *Itinerario/Dress Code:* ${itinerary}`);
+      }
+
+      if (currentOrderPlan === 'ultrapro') {
+        const gifts = document.getElementById('order-gifts').value.trim();
+        const trivia = document.getElementById('order-trivia').value.trim();
+        if (gifts) messageLines.push(`🎁 *Opciones de regalos:* ${gifts}`);
+        if (trivia) messageLines.push(`❓ *Trivia:* ${trivia}`);
+      }
+
+      messageLines.push(``, `Adjunto el comprobante / quedo a la espera del link de pago 🙌`);
+
+      document.getElementById('summary-plan-name').textContent = meta.name;
+      document.getElementById('summary-plan-price').textContent = meta.price;
+      document.getElementById('order-wa-link').href = buildWhatsAppUrl(messageLines.join('\n'));
+
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
+    });
+
+    function handleMercadoPago() {
+      const mpUrl = BRAND_CONFIG.mpLinks[currentOrderPlan];
+      if (mpUrl && mpUrl.trim() !== '') {
+        window.open(mpUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('mp-fallback-note').classList.remove('hidden');
+        showToast('Usá la transferencia o pedí el link por WhatsApp');
+      }
+    }
+
+    function copyCheckoutAlias() {
+      copyTextValue(BRAND_CONFIG.transferAlias, `¡Alias "${BRAND_CONFIG.transferAlias}" copiado!`);
+    }
+  </script>
+</body>
+</html>
