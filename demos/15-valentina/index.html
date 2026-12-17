@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis 15 • Valentina | Tu Sobre Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fucsia: #FF1E8A;
+      --fucsia-intenso: #E60073;
+      --magenta: #8E0A4C;
+      --oscuro: #1A0410;
+      --plata: #F4F6FA;
+      --plata-brillo: #FFFFFF;
+      --plata-sombra: #A9B4C6;
+      --vidrio: rgba(24, 5, 16, 0.78);
+      --borde-plata: rgba(244, 246, 250, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--plata);
+      background-color: var(--oscuro);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo fijo animado con la imagen real de la bola de boliche plateada y animal print fucsia */
+    .bg-disco-foto {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('fondo-15.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      animation: movimientoFondoDisco 15s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes movimientoFondoDisco {
+      0% {
+        transform: scale(1) translateY(0px);
+      }
+      50% {
+        transform: scale(1.05) translateY(-8px);
+      }
+      100% {
+        transform: scale(1.09) translateY(-14px);
+      }
+    }
+
+    /* Capa de contraste fucsia oscuro para que toda la tipografía y tarjetas se lean con claridad */
+    .bg-disco-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 30, 138, 0.24), transparent 55%),
+        linear-gradient(180deg, rgba(22, 3, 14, 0.42) 0%, rgba(22, 3, 14, 0.78) 58%, rgba(14, 2, 9, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* Destellos plateados flotantes */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px #FFFFFF, 0 0 22px var(--fucsia);
+      opacity: 0;
+      animation: brilloPlata 3.8s ease-in-out infinite;
+    }
+
+    @keyframes brilloPlata {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.4) rotate(45deg);
+      }
+    }
+
+    /* Pantalla de bienvenida opcional */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background:
+        linear-gradient(180deg, rgba(24, 4, 15, 0.74) 0%, rgba(24, 4, 15, 0.92) 100%),
+        url('fondo-15.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(25, 5, 17, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--borde-plata);
+      border-radius: 26px;
+      padding: 34px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid var(--borde-plata);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(28, 5, 18, 0.72);
+      color: var(--plata);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-silver {
+      background: linear-gradient(135deg, #FFFFFF 0%, #DCE2EC 52%, #9BA7BA 100%);
+      color: #230516;
+      border: none;
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-fuchsia {
+      background: linear-gradient(135deg, #FF2E93 0%, #B80C60 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(255, 30, 138, 0.32);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    /* Tarjetas Glass */
+    .glass-card {
+      background: var(--vidrio);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-plata);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card {
+      text-align: center;
+      padding: 36px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FF8AC2;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 4.7rem);
+      line-height: 0.98;
+      background: linear-gradient(180deg, #FFFFFF 12%, #DCE3EE 58%, #98A5B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7C7DF;
+      margin-bottom: 14px;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    /* Bola de boliche plateada animada decorativa */
+    .disco-orb-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px auto 18px;
+    }
+
+    .disco-orb {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.75) 0px,
+          rgba(255, 255, 255, 0.75) 6px,
+          rgba(120, 132, 150, 0.55) 6px,
+          rgba(120, 132, 150, 0.55) 10px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.65) 0px,
+          rgba(255, 255, 255, 0.65) 6px,
+          rgba(70, 78, 92, 0.65) 6px,
+          rgba(70, 78, 92, 0.65) 10px
+        );
+      box-shadow:
+        inset -12px -12px 20px rgba(15, 2, 10, 0.72),
+        inset 10px 10px 18px rgba(255, 255, 255, 0.85),
+        0 0 28px rgba(255, 30, 138, 0.45),
+        0 0 42px rgba(255, 255, 255, 0.25);
+      animation: girarBolaPlata 7s linear infinite;
+    }
+
+    @keyframes girarBolaPlata {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 22px auto 24px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #F5B8D6;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #E5D4DE;
+      margin-bottom: 20px;
+    }
+
+    /* Galería con fotos reales */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Itinerario */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .time-badge {
+      background: linear-gradient(135deg, #FF2E93, #9B0D54);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .timeline-row strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 0.96rem;
+    }
+
+    .timeline-row span {
+      font-size: 0.85rem;
+      color: #DFCED8;
+    }
+
+    /* Salón y Dress Code */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .info-panel h3 {
+      color: #FF8AC2;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .info-panel p {
+      font-size: 0.88rem;
+      color: var(--plata);
+      margin-bottom: 12px;
+    }
+
+    .palette-swatches {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* Mesa de regalos */
+    .gift-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .gift-card strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 0.94rem;
+    }
+
+    .gift-card small {
+      color: #DFCED8;
+      font-size: 0.82rem;
+    }
+
+    /* Trivia */
+    .trivia-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .trivia-answer {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #FF9ECA;
+      min-height: 22px;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(16, 2, 10, 0.78);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .rsvp-success {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(39, 174, 96, 0.22);
+      border: 1px solid rgba(82, 224, 141, 0.6);
+      color: #E2FCEB;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 2, 7, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 2px solid var(--borde-plata);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--borde-plata);
+      background: rgba(28, 5, 18, 0.85);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 12px 10px;
+      font-size: 0.85rem;
+      color: #E2C6D5;
+    }
+
+    footer a {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .two-col,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        aspect-ratio: 4 / 3;
+      }
+
+      .countdown-grid {
+        gap: 6px;
+      }
+
+      .cd-num {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo animado con la imagen subida -->
+  <div class="bg-disco-foto"></div>
+  <div class="bg-disco-overlay"></div>
+  <div class="sparkles-layer" id="sparklesLayer"></div>
+
+  <!-- Pantalla de bienvenida -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-card">
+      <div class="hero-kicker">✦ Invitación Digital • Mis 15 ✦</div>
+      <h1 class="hero-title" style="font-size: 3.4rem;">Valentina</h1>
+      <p style="font-size: 0.92rem; color: #F2D2E2; margin-bottom: 22px;">
+        ¡Qué alegría compartir este momento con vos! Entrá para ver todos los detalles de la noche.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn btn-silver" onclick="enterInvitation(true)">
+          🎵 Entrar con música
+        </button>
+        <button type="button" class="btn btn-glass" onclick="enterInvitation(false)">
+          Entrar sin música
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="top-bar">
+      <a href="../../index.html" class="btn btn-glass btn-sm">← Volver a Tu Sobre Digital</a>
+      <button type="button" class="btn btn-glass btn-sm" id="musicBtn" onclick="toggleMusic()">
+        🎵 Música: OFF
+      </button>
+    </div>
+
+    <!-- Portada -->
+    <section class="glass-card hero-card">
+      <div class="hero-kicker">✦ Se Viene La Fiesta Del Año ✦</div>
+      <h1 class="hero-title">Valentina</h1>
+      <div class="hero-subtitle">Mis 15 Años • Sábado 14 de Marzo • 21:00 hs</div>
+
+      <div class="disco-orb-wrap" title="Bola de boliche plateada">
+        <div class="disco-orb"></div>
+      </div>
+
+      <p class="hero-quote">
+        "Hay noches que se esperan toda la vida y personas que hacen que sean mágicas. ¡Te espero para brillar juntos!"
+      </p>
+
+      <div class="countdown-grid">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Días</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Horas</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seg</span></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="#rsvp" class="btn btn-silver">Confirmar asistencia</a>
+        <a href="#salon" class="btn btn-fuchsia">Cómo llegar &amp; Dress Code</a>
+      </div>
+    </section>
+
+    <!-- Galería de fotos -->
+    <section class="glass-card">
+      <h2 class="section-title">Camino a los 15</h2>
+      <p class="section-sub">Tocá cualquier foto para verla en grande.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Luces y fiesta de noche" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Celebración con brillos y luces" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Pista de baile y música" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerario -->
+    <section class="glass-card">
+      <h2 class="section-title">Cronograma de la Noche</h2>
+      <p class="section-sub">Para que no te pierdas ni un momento.</p>
+
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="time-badge">21:00 hs</div>
+          <div>
+            <strong>Recepción &amp; Fotos</strong>
+            <span>Llegada al salón, bienvenida y fotos en el photocall plateado.</span>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">22:15 hs</div>
+          <div>
+            <strong>Entrada &amp; Vals</strong>
+            <span>El momento más esperado de la noche.</span>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">23:00 hs</div>
+          <div>
+            <strong>Cena &amp; Brindis</strong>
+            <span>Compartimos la mesa y brindamos por estos 15.</span>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">00:30 hs</div>
+          <div>
+            <strong>¡Se abre la pista!</strong>
+            <span>Bola de boliche, cotillón y baile hasta que salga el sol.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Salón y Dress Code -->
+    <section id="salon" class="glass-card">
+      <h2 class="section-title">Lugar &amp; Dress Code</h2>
+      <p class="section-sub">Todo lo que necesitás saber para prepararte.</p>
+
+      <div class="two-col">
+        <div class="info-panel">
+          <h3>📍 Salón Royal Eventos</h3>
+          <p><strong>Sábado 14 de Marzo • 21:00 hs</strong><br>Av. Principal 1450, Río Cuarto, Córdoba.</p>
+          <a href="https://maps.google.com/?q=Rio+Cuarto+Cordoba" target="_blank" rel="noopener noreferrer" class="btn btn-fuchsia btn-sm">
+            Ver en Google Maps ↗
+          </a>
+        </div>
+
+        <div class="info-panel">
+          <h3>✨ Dress Code: Elegante &amp; Brillo</h3>
+          <p>Fucsia, plata, negro o tonos metalizados. ¡Que brille la noche!</p>
+          <div class="palette-swatches" aria-label="Paleta de colores sugerida">
+            <span class="swatch" style="background: #FF1E8A;" title="Fucsia"></span>
+            <span class="swatch" style="background: #E8EEF5;" title="Plata"></span>
+            <span class="swatch" style="background: #1B0612;" title="Negro"></span>
+            <span class="swatch" style="background: #B8C4D4;" title="Metalizado"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mesa de regalos -->
+    <section class="glass-card">
+      <h2 class="section-title">Mesa de Regalos</h2>
+      <p class="section-sub">Tu presencia es mi mejor regalo, pero si querés hacerme un presente podés elegir una opción:</p>
+
+      <div class="gift-card">
+        <div>
+          <strong>✈️ Aporte para mi viaje de egresadas</strong>
+          <small>Sugerido: $25.000 • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+
+      <div class="gift-card">
+        <div>
+          <strong>💄 Kit de beauty &amp; accesorios</strong>
+          <small>Sugerido: $15.000 • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+
+      <div class="gift-card" style="margin-bottom: 0;">
+        <div>
+          <strong>🎁 Regalo libre</strong>
+          <small>El monto que vos quieras • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+    </section>
+
+    <!-- Mini Trivia -->
+    <section class="glass-card" style="text-align: center;">
+      <h2 class="section-title">¿Cuánto conocés a Vale?</h2>
+      <p class="section-sub">¿Cuál es mi plan favorito de fin de semana?</p>
+      <div class="trivia-options">
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Casi! Me encanta, pero no es lo primero.', this)">Maratón de pelis en casa</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Totalmente! Música, baile y juntada con amigos 💖', this)">Salir a bailar y juntada con amigos</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Rico, pero me gana la pista de baile!', this)">Merienda con tortas</button>
+      </div>
+      <div class="trivia-answer" id="triviaAnswer"></div>
+    </section>
+
+    <!-- Confirmación RSVP -->
+    <section id="rsvp" class="glass-card">
+      <h2 class="section-title">Confirmá tu Asistencia</h2>
+      <p class="section-sub">Completá tus datos para organizar la mesa y la pista.</p>
+
+      <form class="rsvp-form" onsubmit="submitRsvp(event)">
+        <input type="text" id="rsvpName" required placeholder="Tu nombre y apellido *" />
+        <select id="rsvpStatus">
+          <option value="¡Sí, voy a festejar!">¡Sí, voy a festejar!</option>
+          <option value="Voy acompañado/a">Voy acompañado/a</option>
+          <option value="No podré asistir esta vez">No podré asistir esta vez</option>
+        </select>
+        <input type="text" id="rsvpDiet" placeholder="¿Alguna restricción alimentaria? (opcional)" />
+        <input type="text" id="rsvpSong" placeholder="¿Qué canción no puede faltar en el baile?" />
+        <button type="submit" class="btn btn-silver" style="padding: 13px;">Enviar confirmación</button>
+      </form>
+      <div class="rsvp-success" id="rsvpSuccess"></div>
+    </section>
+
+    <footer>
+      Modelo creado con <a href="../../index.html">Tu Sobre Digital</a> • Invitaciones web interactivas
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada de la invitación" />
+  </div>
+
+  <script>
+    // Brillos plateados distribuidos en la pantalla
+    const sparklesLayer = document.getElementById("sparklesLayer");
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement("div");
+      dot.className = "sparkle-dot";
+      dot.style.left = `${(Math.random() * 98).toFixed(1)}%`;
+      dot.style.top = `${(Math.random() * 98).toFixed(1)}%`;
+      dot.style.animationDelay = `${(Math.random() * 3.8).toFixed(2)}s`;
+      dot.style.animationDuration = `${(2.8 + Math.random() * 2.2).toFixed(2)}s`;
+      sparklesLayer.appendChild(dot);
+    }
+
+    let musicEnabled = false;
+    function enterInvitation(withMusic) {
+      musicEnabled = Boolean(withMusic);
+      updateMusicLabel();
+      document.getElementById("splashScreen").classList.add("hidden");
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      updateMusicLabel();
+    }
+
+    function updateMusicLabel() {
+      document.getElementById("musicBtn").textContent = musicEnabled ? "🎵 Música: ON" : "🎵 Música: OFF";
+    }
+
+    // Cuenta regresiva
+    const eventTarget = new Date(Date.now() + 34 * 24 * 60 * 60 * 1000).getTime();
+    setInterval(() => {
+      const diff = Math.max(0, eventTarget - Date.now());
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }, 1000);
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function copyAlias(alias) {
+      navigator.clipboard.writeText(alias).then(() => {
+        alert(`Alias copiado: ${alias}`);
+      }).catch(() => {
+        prompt("Copiá el alias:", alias);
+      });
+    }
+
+    function answerTrivia(msg) {
+      document.getElementById("triviaAnswer").textContent = msg;
+    }
+
+    function submitRsvp(e) {
+      e.preventDefault();
+      const name = document.getElementById("rsvpName").value.trim();
+      const status = document.getElementById("rsvpStatus").value;
+      const diet = document.getElementById("rsvpDiet").value.trim();
+      const song = document.getElementById("rsvpSong").value.trim();
+
+      let summary = `¡Listo, ${name}! Registramos: "${status}"`;
+      if (diet) summary += ` • Alimentación: ${diet}`;
+      if (song) summary += ` • Canción pedida: "${song}"`;
+
+      const box = document.getElementById("rsvpSuccess");
+      box.style.display = "block";
+      box.textContent = summary;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
