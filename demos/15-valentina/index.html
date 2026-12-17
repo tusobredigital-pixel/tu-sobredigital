@@ -1,982 +1,899 @@
 <!DOCTYPE html>
-<html lang="es-AR" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mis 15 • Valentina | Tu Sobre Digital</title>
-  <meta name="description" content="Demo interactiva Plan Ultra Pro de Tu Sobre Digital: Invitación web de 15 años de Valentina con estética fucsia y plateado." />
-
-  <!-- Google Fonts: Great Vibes, Playfair Display & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            fuchsiaGlow: '#E11D74',
-            fuchsiaBright: '#FF2E93',
-            fuchsiaSoft: '#F472B6',
-            plumDeep: '#1A0510',
-            plumMid: '#2D0A1C',
-            silverLight: '#F3F4F6',
-            silverBase: '#E5E7EB',
-          },
-          fontFamily: {
-            script: ['"Great Vibes"', 'cursive'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Poppins"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --fucsia: #FF1E8A;
+      --fucsia-intenso: #E60073;
+      --magenta: #8E0A4C;
+      --oscuro: #1A0410;
+      --plata: #F4F6FA;
+      --plata-brillo: #FFFFFF;
+      --plata-sombra: #A9B4C6;
+      --vidrio: rgba(24, 5, 16, 0.78);
+      --borde-plata: rgba(244, 246, 250, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #1A0510;
-      color: #F3F4F6;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--plata);
+      background-color: var(--oscuro);
+      min-height: 100vh;
       overflow-x: hidden;
-    }
-
-    /* Silver metallic gradient text */
-    .text-silver-shine {
-      background: linear-gradient(120deg, #ffffff 0%, #d1d5db 35%, #f9fafb 50%, #9ca3af 70%, #ffffff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shine-text 5s linear infinite;
-    }
-
-    @keyframes shine-text {
-      to { background-position: 200% center; }
-    }
-
-    /* Fuchsia glass card */
-    .glass-fuchsia {
-      background: rgba(45, 10, 28, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(244, 114, 182, 0.3);
-      box-shadow: 0 12px 35px -10px rgba(225, 29, 116, 0.25);
-    }
-
-    .glass-silver {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(229, 231, 235, 0.22);
-    }
-
-    /* Animated rotating disco ball */
-    .disco-ball-wrapper {
       position: relative;
-      width: 96px;
-      height: 96px;
-      border-radius: 9999px;
+    }
+
+    /* Fondo fijo animado con la imagen real de la bola de boliche plateada y animal print fucsia */
+    .bg-disco-foto {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('fondo-15.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      animation: movimientoFondoDisco 15s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes movimientoFondoDisco {
+      0% {
+        transform: scale(1) translateY(0px);
+      }
+      50% {
+        transform: scale(1.05) translateY(-8px);
+      }
+      100% {
+        transform: scale(1.09) translateY(-14px);
+      }
+    }
+
+    /* Capa de contraste fucsia oscuro para que toda la tipografía y tarjetas se lean con claridad */
+    .bg-disco-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
       background:
-        radial-gradient(circle at 30% 30%, #ffffff 0%, #e5e7eb 22%, #9ca3af 55%, #4b5563 85%, #1f2937 100%);
-      box-shadow:
-        0 0 35px rgba(255, 255, 255, 0.45),
-        0 0 65px rgba(255, 46, 147, 0.45),
-        inset -8px -8px 20px rgba(26, 5, 16, 0.55);
+        radial-gradient(circle at 50% 18%, rgba(255, 30, 138, 0.24), transparent 55%),
+        linear-gradient(180deg, rgba(22, 3, 14, 0.42) 0%, rgba(22, 3, 14, 0.78) 58%, rgba(14, 2, 9, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* Destellos plateados flotantes */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    .disco-ball-grid {
+    .sparkle-dot {
       position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 1px, transparent 1px, transparent 12px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 12px);
-      animation: disco-spin 7s linear infinite;
-      opacity: 0.7;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px #FFFFFF, 0 0 22px var(--fucsia);
+      opacity: 0;
+      animation: brilloPlata 3.8s ease-in-out infinite;
     }
 
-    .disco-glint {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      background: #fff;
-      clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
-      animation: twinkle 1.8s ease-in-out infinite alternate;
+    @keyframes brilloPlata {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.4) rotate(45deg);
+      }
     }
 
-    @keyframes disco-spin {
-      from { transform: translateX(0); }
-      to { transform: translateX(12px); }
-    }
-
-    @keyframes twinkle {
-      0% { transform: scale(0.4) rotate(0deg); opacity: 0.3; }
-      100% { transform: scale(1.25) rotate(45deg); opacity: 1; }
-    }
-
-    /* Disc spinning animation for music button */
-    .spin-slow {
-      animation: spin360 3.2s linear infinite;
-    }
-    @keyframes spin360 {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Falling glitter particles */
-    #glitter-canvas {
+    /* Pantalla de bienvenida opcional */
+    .splash-screen {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 15;
+      z-index: 90;
+      background:
+        linear-gradient(180deg, rgba(24, 4, 15, 0.74) 0%, rgba(24, 4, 15, 0.92) 100%),
+        url('fondo-15.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
-    /* Scroll reveal */
-    .reveal {
+    .splash-screen.hidden {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    /* Bounce subtle */
-    @keyframes bounce-soft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(8px); }
-    }
-    .animate-bounce-soft {
-      animation: bounce-soft 2s ease-in-out infinite;
+    .splash-card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(25, 5, 17, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--borde-plata);
+      border-radius: 26px;
+      padding: 34px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
-    /* Photo fallback gradient */
-    .photo-fallback {
-      background: linear-gradient(135deg, #2D0A1C 0%, #E11D74 55%, #1A0510 100%);
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid var(--borde-plata);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(28, 5, 18, 0.72);
+      color: var(--plata);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-silver {
+      background: linear-gradient(135deg, #FFFFFF 0%, #DCE2EC 52%, #9BA7BA 100%);
+      color: #230516;
+      border: none;
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-fuchsia {
+      background: linear-gradient(135deg, #FF2E93 0%, #B80C60 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(255, 30, 138, 0.32);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    /* Tarjetas Glass */
+    .glass-card {
+      background: var(--vidrio);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-plata);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card {
+      text-align: center;
+      padding: 36px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FF8AC2;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 4.7rem);
+      line-height: 0.98;
+      background: linear-gradient(180deg, #FFFFFF 12%, #DCE3EE 58%, #98A5B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7C7DF;
+      margin-bottom: 14px;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    /* Bola de boliche plateada animada decorativa */
+    .disco-orb-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px auto 18px;
+    }
+
+    .disco-orb {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.75) 0px,
+          rgba(255, 255, 255, 0.75) 6px,
+          rgba(120, 132, 150, 0.55) 6px,
+          rgba(120, 132, 150, 0.55) 10px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.65) 0px,
+          rgba(255, 255, 255, 0.65) 6px,
+          rgba(70, 78, 92, 0.65) 6px,
+          rgba(70, 78, 92, 0.65) 10px
+        );
+      box-shadow:
+        inset -12px -12px 20px rgba(15, 2, 10, 0.72),
+        inset 10px 10px 18px rgba(255, 255, 255, 0.85),
+        0 0 28px rgba(255, 30, 138, 0.45),
+        0 0 42px rgba(255, 255, 255, 0.25);
+      animation: girarBolaPlata 7s linear infinite;
+    }
+
+    @keyframes girarBolaPlata {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 22px auto 24px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #F5B8D6;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #E5D4DE;
+      margin-bottom: 20px;
+    }
+
+    /* Galería con fotos reales */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Itinerario */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .time-badge {
+      background: linear-gradient(135deg, #FF2E93, #9B0D54);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 10px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .timeline-row strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 0.96rem;
+    }
+
+    .timeline-row span {
+      font-size: 0.85rem;
+      color: #DFCED8;
+    }
+
+    /* Salón y Dress Code */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .info-panel h3 {
+      color: #FF8AC2;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .info-panel p {
+      font-size: 0.88rem;
+      color: var(--plata);
+      margin-bottom: 12px;
+    }
+
+    .palette-swatches {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* Mesa de regalos */
+    .gift-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .gift-card strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 0.94rem;
+    }
+
+    .gift-card small {
+      color: #DFCED8;
+      font-size: 0.82rem;
+    }
+
+    /* Trivia */
+    .trivia-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .trivia-answer {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #FF9ECA;
+      min-height: 22px;
+    }
+
+    /* Formulario RSVP */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(16, 2, 10, 0.78);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .rsvp-success {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(39, 174, 96, 0.22);
+      border: 1px solid rgba(82, 224, 141, 0.6);
+      color: #E2FCEB;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 2, 7, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 2px solid var(--borde-plata);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--borde-plata);
+      background: rgba(28, 5, 18, 0.85);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 12px 10px;
+      font-size: 0.85rem;
+      color: #E2C6D5;
+    }
+
+    footer a {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .two-col,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        aspect-ratio: 4 / 3;
+      }
+
+      .countdown-grid {
+        gap: 6px;
+      }
+
+      .cd-num {
+        font-size: 1.3rem;
+      }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-fuchsiaBright selection:text-white">
+<body>
+  <!-- Fondo animado con la imagen subida -->
+  <div class="bg-disco-foto"></div>
+  <div class="bg-disco-overlay"></div>
+  <div class="sparkles-layer" id="sparklesLayer"></div>
 
-  <!-- Glitter Particle Canvas -->
-  <canvas id="glitter-canvas" aria-hidden="true"></canvas>
-
-  <!-- ==================== 2. WELCOME SPLASH OVERLAY ==================== -->
-  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-plumDeep/95 backdrop-blur-xl transition-opacity duration-700">
-    <div class="relative w-full max-w-md glass-fuchsia rounded-[2rem] p-8 sm:p-10 text-center border border-fuchsiaSoft/40 overflow-hidden">
-      <!-- Top decorative string & disco ball -->
-      <div class="flex flex-col items-center mb-6">
-        <div class="w-0.5 h-8 bg-gradient-to-b from-silverLight/20 to-silverLight/90 -mt-10 mb-1"></div>
-        <div class="disco-ball-wrapper">
-          <div class="disco-ball-grid"></div>
-          <span class="disco-glint top-3 left-5"></span>
-          <span class="disco-glint bottom-4 right-5" style="animation-delay: 0.6s;"></span>
-        </div>
-      </div>
-
-      <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.28em] text-fuchsiaSoft mb-2">
-        Te invito a mis 15
-      </span>
-      <h2 class="font-script text-6xl text-silver-shine leading-tight">Valentina</h2>
-      <p class="text-sm text-silverBase/80 mt-2 mb-7">
-        Una noche mágica llena de brillos, música y recuerdos inolvidables.
+  <!-- Pantalla de bienvenida -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-card">
+      <div class="hero-kicker">✦ Invitación Digital • Mis 15 ✦</div>
+      <h1 class="hero-title" style="font-size: 3.4rem;">Valentina</h1>
+      <p style="font-size: 0.92rem; color: #F2D2E2; margin-bottom: 22px;">
+        ¡Qué alegría compartir este momento con vos! Entrá para ver todos los detalles de la noche.
       </p>
-
-      <div class="flex flex-col gap-3">
-        <button type="button" onclick="enterInvitation(true)" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-fuchsiaGlow via-fuchsiaBright to-fuchsiaGlow hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-fuchsiaGlow/40 transition-all active:scale-95 flex items-center justify-center gap-2">
-          <i class="fa-solid fa-music"></i>
-          <span>Ingresar con música</span>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn btn-silver" onclick="enterInvitation(true)">
+          🎵 Entrar con música
         </button>
-        <button type="button" onclick="enterInvitation(false)" class="w-full py-3 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-silverBase/30 text-silverLight font-medium text-sm transition-all active:scale-95">
-          Ingresar sin música
+        <button type="button" class="btn btn-glass" onclick="enterInvitation(false)">
+          Entrar sin música
         </button>
       </div>
-
-      <p class="text-[10px] uppercase tracking-[0.2em] text-silverBase/45 mt-6">
-        Demo Plan Ultra Pro • Tu Sobre Digital
-      </p>
     </div>
   </div>
 
-  <!-- ==================== 1. FLOATING TOP BAR ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 flex items-center justify-between pointer-events-none">
-    <a href="index.html" class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-plumDeep/75 hover:bg-plumMid backdrop-blur-md border border-silverBase/25 text-silverLight text-xs font-medium shadow-lg transition-all">
-      <i class="fa-solid fa-arrow-left text-fuchsiaSoft"></i>
-      <span>Volver a Tu Sobre Digital</span>
-    </a>
+  <div class="container">
+    <div class="top-bar">
+      <a href="../../index.html" class="btn btn-glass btn-sm">← Volver a Tu Sobre Digital</a>
+      <button type="button" class="btn btn-glass btn-sm" id="musicBtn" onclick="toggleMusic()">
+        🎵 Música: OFF
+      </button>
+    </div>
 
-    <button id="music-toggle-btn" type="button" onclick="toggleMusic()" aria-label="Activar o pausar música" class="pointer-events-auto relative w-11 h-11 rounded-full bg-gradient-to-br from-fuchsiaGlow to-plumMid border border-silverLight/60 text-white shadow-lg shadow-fuchsiaGlow/40 flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
-      <i id="music-btn-icon" class="fa-solid fa-volume-xmark text-sm"></i>
-      <span id="music-ring" class="hidden absolute -inset-1 rounded-full border border-fuchsiaSoft/70 animate-ping"></span>
-    </button>
-  </header>
+    <!-- Portada -->
+    <section class="glass-card hero-card">
+      <div class="hero-kicker">✦ Se Viene La Fiesta Del Año ✦</div>
+      <h1 class="hero-title">Valentina</h1>
+      <div class="hero-subtitle">Mis 15 Años • Sábado 14 de Marzo • 21:00 hs</div>
 
-  <main class="relative z-20">
-    <!-- ==================== 3. HERO SECTION ==================== -->
-    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-5 py-24 overflow-hidden">
-      <!-- Realistic Disco Ball & Fuchsia Lights Background Photo -->
-      <div class="absolute inset-0 photo-fallback -z-20">
-        <img
-          src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=85"
-          alt="Fiesta con luces fucsia y bola de boliche plateada"
-          class="w-full h-full object-cover opacity-55"
-        />
-      </div>
-      <!-- Dark magenta/plum gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-b from-plumDeep/80 via-plumMid/55 to-plumDeep -z-10"></div>
-
-      <!-- Floating Silver Disco Ball Centerpiece -->
-      <div class="mb-5 flex flex-col items-center">
-        <div class="disco-ball-wrapper scale-90 sm:scale-100">
-          <div class="disco-ball-grid"></div>
-          <span class="disco-glint top-4 left-4"></span>
-          <span class="disco-glint top-8 right-5" style="animation-delay: 0.4s;"></span>
-          <span class="disco-glint bottom-4 left-9" style="animation-delay: 0.9s;"></span>
-        </div>
+      <div class="disco-orb-wrap" title="Bola de boliche plateada">
+        <div class="disco-orb"></div>
       </div>
 
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-silver text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-fuchsiaSoft mb-4">
-        <i class="fa-solid fa-sparkles text-silverLight"></i>
-        Mis 15 Años
-      </span>
-
-      <h1 class="font-script text-7xl sm:text-8xl md:text-9xl text-silver-shine leading-none drop-shadow-[0_4px_24px_rgba(255,46,147,0.45)]">
-        Valentina
-      </h1>
-
-      <div class="w-24 h-px bg-gradient-to-r from-transparent via-fuchsiaSoft to-transparent my-6"></div>
-
-      <p class="font-serif italic text-lg sm:text-xl text-silverLight/95 max-w-md">
-        “Que el brillo de esta noche nos acompañe siempre.”
+      <p class="hero-quote">
+        "Hay noches que se esperan toda la vida y personas que hacen que sean mágicas. ¡Te espero para brillar juntos!"
       </p>
 
-      <div class="mt-6 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium tracking-wider uppercase text-silverBase">
-        <span><i class="fa-regular fa-calendar text-fuchsiaSoft mr-1.5"></i>Sábado 20 de Noviembre • 21:00 hs</span>
-        <span class="hidden sm:inline text-fuchsiaSoft">•</span>
-        <span><i class="fa-solid fa-location-dot text-fuchsiaSoft mr-1.5"></i>Río Cuarto, Córdoba</span>
+      <div class="countdown-grid">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Días</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Horas</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seg</span></div>
       </div>
 
-      <!-- Scroll down indicator -->
-      <a href="#cuenta-regresiva" aria-label="Bajar a la cuenta regresiva" class="mt-14 inline-flex flex-col items-center gap-2 text-silverBase/75 hover:text-fuchsiaSoft transition-colors animate-bounce-soft">
-        <span class="text-[10px] uppercase tracking-[0.25em]">Deslizá</span>
-        <i class="fa-solid fa-chevron-down text-base"></i>
-      </a>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="#rsvp" class="btn btn-silver">Confirmar asistencia</a>
+        <a href="#salon" class="btn btn-fuchsia">Cómo llegar &amp; Dress Code</a>
+      </div>
     </section>
 
-    <!-- ==================== 4. COUNTDOWN TIMER ==================== -->
-    <section id="cuenta-regresiva" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-3xl mx-auto text-center">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Falta muy poco</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2 mb-8">
-          Cuenta regresiva
-        </h2>
+    <!-- Galería de fotos -->
+    <section class="glass-card">
+      <h2 class="section-title">Camino a los 15</h2>
+      <p class="section-sub">Tocá cualquier foto para verla en grande.</p>
 
-        <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
-          <div class="glass-fuchsia rounded-2xl py-4 sm:py-6 px-2">
-            <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-bold text-silverLight leading-none">00</span>
-            <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-fuchsiaSoft mt-2">Días</span>
-          </div>
-          <div class="glass-fuchsia rounded-2xl py-4 sm:py-6 px-2">
-            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-silverLight leading-none">00</span>
-            <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-fuchsiaSoft mt-2">Horas</span>
-          </div>
-          <div class="glass-fuchsia rounded-2xl py-4 sm:py-6 px-2">
-            <span id="cd-mins" class="block font-serif text-3xl sm:text-5xl font-bold text-silverLight leading-none">00</span>
-            <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-fuchsiaSoft mt-2">Min</span>
-          </div>
-          <div class="glass-fuchsia rounded-2xl py-4 sm:py-6 px-2">
-            <span id="cd-secs" class="block font-serif text-3xl sm:text-5xl font-bold text-silverLight leading-none">00</span>
-            <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-fuchsiaSoft mt-2">Seg</span>
-          </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Luces y fiesta de noche" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Celebración con brillos y luces" />
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80')">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Pista de baile y música" />
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. WHERE & WHEN ==================== -->
-    <section id="lugar" class="py-12 sm:py-16 px-5 reveal">
-      <div class="max-w-3xl mx-auto glass-fuchsia rounded-[2rem] p-7 sm:p-10 text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-fuchsiaGlow to-plumMid border border-silverBase/40 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-fuchsiaGlow/30">
-          <i class="fa-solid fa-champagne-glasses"></i>
-        </div>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-fuchsiaSoft">Dónde &amp; Cuándo</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2">
-          Salón Lumière - Eventos
-        </h2>
-        <p class="text-sm sm:text-base text-silverBase/90 mt-3">
-          Sábado 20 de Noviembre • 21:00 hs
-        </p>
-        <p class="text-xs sm:text-sm text-silverBase/70 mt-1">
-          Av. Italia 1450, Río Cuarto, Córdoba
-        </p>
+    <!-- Itinerario -->
+    <section class="glass-card">
+      <h2 class="section-title">Cronograma de la Noche</h2>
+      <p class="section-sub">Para que no te pierdas ni un momento.</p>
 
-        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a href="https://maps.google.com/?q=Rio+Cuarto+Cordoba+Argentina" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-fuchsiaGlow to-fuchsiaBright hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-fuchsiaGlow/35 transition-all active:scale-95">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>Ver en Google Maps</span>
-          </a>
-          <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-silverBase/40 text-silverLight font-semibold text-sm transition-all active:scale-95">
-            <i class="fa-regular fa-calendar-plus text-fuchsiaSoft"></i>
-            <span>Agendar en Calendar</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. PHOTO GALLERY ==================== -->
-    <section id="galeria" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Momentos &amp; Brillo</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2">
-            Galería
-          </h2>
-          <p class="text-xs sm:text-sm text-silverBase/70 mt-2">Tocá cualquier foto para verla en grande</p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" id="gallery-grid">
-          <button type="button" onclick="openLightbox(0)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Luces neon fucsia en pista de baile" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="openLightbox(1)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80" alt="Bola de boliche plateada brillando" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="openLightbox(2)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" alt="Brillos plateados y confeti festivo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="openLightbox(3)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Noche de fiesta y celebración" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="openLightbox(4)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Decoración de fiesta glam" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-
-          <button type="button" onclick="openLightbox(5)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden photo-fallback border border-silverBase/20 focus:outline-none">
-            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="DJ y pista de baile iluminada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-plumDeep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
-              <span class="text-xs font-medium text-silverLight"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. ITINERARY ==================== -->
-    <section id="cronograma" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Así será la noche</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2">
-            Cronograma
-          </h2>
-        </div>
-
-        <div class="relative space-y-4 before:absolute before:left-6 sm:before:left-1/2 before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-fuchsiaBright before:via-silverBase/50 before:to-fuchsiaGlow">
-          <!-- Item 1 -->
-          <div class="relative flex items-center gap-4 sm:gap-0 sm:justify-between">
-            <div class="w-12 h-12 rounded-full bg-plumMid border-2 border-fuchsiaSoft text-silverLight flex items-center justify-center shrink-0 z-10 sm:order-2 shadow-lg shadow-fuchsiaGlow/30">
-              <i class="fa-solid fa-martini-glass-citrus"></i>
-            </div>
-            <div class="flex-1 sm:w-[44%] sm:flex-none glass-fuchsia rounded-2xl p-4 sm:text-right sm:order-1">
-              <span class="text-xs font-bold text-fuchsiaSoft">21:00 hs</span>
-              <h3 class="font-serif text-lg font-bold text-silverLight">Recepción &amp; Tragos</h3>
-            </div>
-            <div class="hidden sm:block sm:w-[44%] sm:order-3"></div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="relative flex items-center gap-4 sm:gap-0 sm:justify-between">
-            <div class="w-12 h-12 rounded-full bg-plumMid border-2 border-silverBase text-fuchsiaSoft flex items-center justify-center shrink-0 z-10 sm:order-2 shadow-lg">
-              <i class="fa-solid fa-utensils"></i>
-            </div>
-            <div class="hidden sm:block sm:w-[44%] sm:order-1"></div>
-            <div class="flex-1 sm:w-[44%] sm:flex-none glass-fuchsia rounded-2xl p-4 sm:order-3">
-              <span class="text-xs font-bold text-fuchsiaSoft">22:00 hs</span>
-              <h3 class="font-serif text-lg font-bold text-silverLight">Cena</h3>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="relative flex items-center gap-4 sm:gap-0 sm:justify-between">
-            <div class="w-12 h-12 rounded-full bg-plumMid border-2 border-fuchsiaSoft text-silverLight flex items-center justify-center shrink-0 z-10 sm:order-2 shadow-lg shadow-fuchsiaGlow/30">
-              <i class="fa-solid fa-crown"></i>
-            </div>
-            <div class="flex-1 sm:w-[44%] sm:flex-none glass-fuchsia rounded-2xl p-4 sm:text-right sm:order-1">
-              <span class="text-xs font-bold text-fuchsiaSoft">23:30 hs</span>
-              <h3 class="font-serif text-lg font-bold text-silverLight">Vals &amp; Brindis</h3>
-            </div>
-            <div class="hidden sm:block sm:w-[44%] sm:order-3"></div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="relative flex items-center gap-4 sm:gap-0 sm:justify-between">
-            <div class="w-12 h-12 rounded-full bg-plumMid border-2 border-silverBase text-fuchsiaSoft flex items-center justify-center shrink-0 z-10 sm:order-2 shadow-lg">
-              <i class="fa-solid fa-compact-disc"></i>
-            </div>
-            <div class="hidden sm:block sm:w-[44%] sm:order-1"></div>
-            <div class="flex-1 sm:w-[44%] sm:flex-none glass-fuchsia rounded-2xl p-4 sm:order-3">
-              <span class="text-xs font-bold text-fuchsiaSoft">00:30 hs</span>
-              <h3 class="font-serif text-lg font-bold text-silverLight">Fiesta &amp; Bola de Boliche</h3>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="relative flex items-center gap-4 sm:gap-0 sm:justify-between">
-            <div class="w-12 h-12 rounded-full bg-plumMid border-2 border-fuchsiaSoft text-silverLight flex items-center justify-center shrink-0 z-10 sm:order-2 shadow-lg shadow-fuchsiaGlow/30">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <div class="flex-1 sm:w-[44%] sm:flex-none glass-fuchsia rounded-2xl p-4 sm:text-right sm:order-1">
-              <span class="text-xs font-bold text-fuchsiaSoft">03:00 hs</span>
-              <h3 class="font-serif text-lg font-bold text-silverLight">Barra de Glitter &amp; Bajón</h3>
-            </div>
-            <div class="hidden sm:block sm:w-[44%] sm:order-3"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 8. DRESS CODE ==================== -->
-    <section id="dresscode" class="py-12 sm:py-16 px-5 reveal">
-      <div class="max-w-3xl mx-auto glass-silver rounded-[2rem] p-7 sm:p-10 text-center">
-        <i class="fa-solid fa-shirt text-3xl text-fuchsiaSoft mb-3"></i>
-        <span class="block text-[11px] font-semibold uppercase tracking-[0.25em] text-fuchsiaSoft">Dress Code</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-silver-shine mt-2">
-          Elegante Sport
-        </h2>
-        <p class="text-sm text-silverBase/85 mt-2">
-          Total Black o un toque Fucsia &amp; Plateado ✨
-        </p>
-
-        <div class="mt-6 flex items-center justify-center gap-5">
-          <div class="flex flex-col items-center gap-2">
-            <span class="w-11 h-11 rounded-full bg-black border-2 border-silverBase/60 shadow-lg"></span>
-            <span class="text-[11px] text-silverBase/80">Negro</span>
-          </div>
-          <div class="flex flex-col items-center gap-2">
-            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-fuchsiaBright to-fuchsiaGlow border-2 border-silverBase/60 shadow-lg shadow-fuchsiaGlow/40"></span>
-            <span class="text-[11px] text-silverBase/80">Fucsia</span>
-          </div>
-          <div class="flex flex-col items-center gap-2">
-            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-white via-silverBase to-gray-400 border-2 border-white shadow-lg"></span>
-            <span class="text-[11px] text-silverBase/80">Plateado</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 9. MESA DE REGALOS (ULTRA PRO) ==================== -->
-    <section id="regalos" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Opcional • Con mucho amor</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2">
-            Mesa de Regalos
-          </h2>
-          <p class="text-xs sm:text-sm text-silverBase/80 mt-2 max-w-md mx-auto">
-            Tu presencia es mi mejor regalo, pero si querés hacerme un detalle, podés elegir alguna de estas opciones:
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-3 gap-4 mb-6">
-          <div class="glass-fuchsia rounded-2xl p-5 text-center flex flex-col justify-between">
-            <div>
-              <span class="text-3xl mb-2 block">✈️</span>
-              <h3 class="font-serif text-xl font-bold text-silverLight">Aporte para mi viaje</h3>
-              <p class="text-fuchsiaSoft font-bold text-lg mt-1">$20.000</p>
-            </div>
-            <button type="button" onclick="copyAlias('¡Alias copiado para Aporte de viaje ($20.000)!')" class="mt-4 w-full py-2.5 rounded-full bg-white/10 hover:bg-fuchsiaGlow text-silverLight hover:text-white border border-silverBase/30 text-xs font-semibold transition-all active:scale-95">
-              Regalar
-            </button>
-          </div>
-
-          <div class="glass-fuchsia rounded-2xl p-5 text-center flex flex-col justify-between">
-            <div>
-              <span class="text-3xl mb-2 block">👠</span>
-              <h3 class="font-serif text-xl font-bold text-silverLight">Look de fiesta</h3>
-              <p class="text-fuchsiaSoft font-bold text-lg mt-1">$15.000</p>
-            </div>
-            <button type="button" onclick="copyAlias('¡Alias copiado para Look de fiesta ($15.000)!')" class="mt-4 w-full py-2.5 rounded-full bg-white/10 hover:bg-fuchsiaGlow text-silverLight hover:text-white border border-silverBase/30 text-xs font-semibold transition-all active:scale-95">
-              Regalar
-            </button>
-          </div>
-
-          <div class="glass-fuchsia rounded-2xl p-5 text-center flex flex-col justify-between">
-            <div>
-              <span class="text-3xl mb-2 block">🥂</span>
-              <h3 class="font-serif text-xl font-bold text-silverLight">Brindis &amp; Noche</h3>
-              <p class="text-fuchsiaSoft font-bold text-lg mt-1">$10.000</p>
-            </div>
-            <button type="button" onclick="copyAlias('¡Alias copiado para Brindis & Noche ($10.000)!')" class="mt-4 w-full py-2.5 rounded-full bg-white/10 hover:bg-fuchsiaGlow text-silverLight hover:text-white border border-silverBase/30 text-xs font-semibold transition-all active:scale-95">
-              Regalar
-            </button>
-          </div>
-        </div>
-
-        <!-- Copy Alias Bar -->
-        <div class="glass-silver rounded-2xl p-5 text-center max-w-md mx-auto">
-          <p class="text-[11px] uppercase tracking-[0.2em] text-silverBase/75 mb-2">Alias bancario</p>
-          <p id="gift-alias" class="font-mono text-sm sm:text-base font-bold text-silverLight bg-plumDeep/70 py-2.5 px-4 rounded-xl border border-fuchsiaSoft/35 select-all mb-3">
-            VALENTINA.15.FIESTA
-          </p>
-          <button type="button" onclick="copyAlias('¡Alias VALENTINA.15.FIESTA copiado!')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-fuchsiaGlow to-fuchsiaBright text-white font-semibold text-xs shadow-lg shadow-fuchsiaGlow/35 hover:opacity-95 transition-all active:scale-95">
-            <i class="fa-regular fa-copy"></i>
-            <span>Copiar Alias</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 10. INTERACTIVE RSVP FORM ==================== -->
-    <section id="rsvp" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-xl mx-auto glass-fuchsia rounded-[2rem] p-7 sm:p-10">
-        <div class="text-center mb-7">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Antes del 10 de Noviembre</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2">
-            Confirmá tu asistencia
-          </h2>
-        </div>
-
-        <form id="rsvp-form" class="space-y-4">
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="time-badge">21:00 hs</div>
           <div>
-            <label for="rsvp-name" class="block text-xs font-medium text-silverBase mb-1.5">Nombre y Apellido *</label>
-            <input id="rsvp-name" type="text" required placeholder="Ej: Martina López" class="w-full px-4 py-3 rounded-xl bg-plumDeep/70 border border-silverBase/25 text-silverLight text-sm placeholder-silverBase/40 focus:outline-none focus:border-fuchsiaBright" />
+            <strong>Recepción &amp; Fotos</strong>
+            <span>Llegada al salón, bienvenida y fotos en el photocall plateado.</span>
           </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="rsvp-attend" class="block text-xs font-medium text-silverBase mb-1.5">¿Asistís? *</label>
-              <select id="rsvp-attend" required class="w-full px-4 py-3 rounded-xl bg-plumDeep/70 border border-silverBase/25 text-silverLight text-sm focus:outline-none focus:border-fuchsiaBright">
-                <option value="Sí">¡Sí, voy a estar!</option>
-                <option value="No">No voy a poder ir</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="rsvp-diet" class="block text-xs font-medium text-silverBase mb-1.5">Restricción alimentaria</label>
-              <select id="rsvp-diet" class="w-full px-4 py-3 rounded-xl bg-plumDeep/70 border border-silverBase/25 text-silverLight text-sm focus:outline-none focus:border-fuchsiaBright">
-                <option value="Ninguna">Ninguna</option>
-                <option value="Celíaco">Celíaco</option>
-                <option value="Vegetariano">Vegetariano</option>
-                <option value="Vegano">Vegano</option>
-              </select>
-            </div>
-          </div>
-
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">22:15 hs</div>
           <div>
-            <label for="rsvp-song" class="block text-xs font-medium text-silverBase mb-1.5">Sugerí un tema para bailar</label>
-            <input id="rsvp-song" type="text" placeholder="Ej: Emilia - La_Original.mp3" class="w-full px-4 py-3 rounded-xl bg-plumDeep/70 border border-silverBase/25 text-silverLight text-sm placeholder-silverBase/40 focus:outline-none focus:border-fuchsiaBright" />
+            <strong>Entrada &amp; Vals</strong>
+            <span>El momento más esperado de la noche.</span>
           </div>
-
-          <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-fuchsiaGlow via-fuchsiaBright to-fuchsiaGlow hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-fuchsiaGlow/40 transition-all active:scale-95">
-            Enviar confirmación ✨
-          </button>
-        </form>
-
-        <!-- Confirmation Card -->
-        <div id="rsvp-confirmed" class="hidden text-center py-4 space-y-3">
-          <div class="w-14 h-14 mx-auto rounded-full bg-fuchsiaGlow/25 border border-fuchsiaSoft text-fuchsiaSoft text-2xl flex items-center justify-center">
-            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">23:00 hs</div>
+          <div>
+            <strong>Cena &amp; Brindis</strong>
+            <span>Compartimos la mesa y brindamos por estos 15.</span>
           </div>
-          <h3 class="font-serif text-2xl font-bold text-silverLight">¡Confirmación registrada!</h3>
-          <p id="rsvp-summary-text" class="text-xs sm:text-sm text-silverBase/85"></p>
-          <button type="button" onclick="resetRsvp()" class="text-xs font-semibold text-fuchsiaSoft underline">
-            Enviar otra respuesta
-          </button>
+        </div>
+        <div class="timeline-row">
+          <div class="time-badge">00:30 hs</div>
+          <div>
+            <strong>¡Se abre la pista!</strong>
+            <span>Bola de boliche, cotillón y baile hasta que salga el sol.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 11. MINI TRIVIA ==================== -->
-    <section id="trivia" class="py-16 sm:py-20 px-5 reveal">
-      <div class="max-w-xl mx-auto glass-silver rounded-[2rem] p-7 sm:p-10 text-center">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-fuchsiaSoft">Juego interactivo</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silver-shine mt-2 mb-6">
-          ¿Cuánto me conocés?
-        </h2>
+    <!-- Salón y Dress Code -->
+    <section id="salon" class="glass-card">
+      <h2 class="section-title">Lugar &amp; Dress Code</h2>
+      <p class="section-sub">Todo lo que necesitás saber para prepararte.</p>
 
-        <div id="trivia-container" class="space-y-4">
-          <p id="trivia-progress" class="text-xs uppercase tracking-widest text-silverBase/65">Pregunta 1 de 3</p>
-          <h3 id="trivia-question" class="text-base sm:text-lg font-semibold text-silverLight"></h3>
-          <div id="trivia-options" class="grid gap-2.5"></div>
-          <p id="trivia-feedback" class="text-xs sm:text-sm font-semibold min-h-[20px]"></p>
+      <div class="two-col">
+        <div class="info-panel">
+          <h3>📍 Salón Royal Eventos</h3>
+          <p><strong>Sábado 14 de Marzo • 21:00 hs</strong><br>Av. Principal 1450, Río Cuarto, Córdoba.</p>
+          <a href="https://maps.google.com/?q=Rio+Cuarto+Cordoba" target="_blank" rel="noopener noreferrer" class="btn btn-fuchsia btn-sm">
+            Ver en Google Maps ↗
+          </a>
         </div>
 
-        <div id="trivia-finish" class="hidden space-y-4">
-          <div class="text-4xl">🪩</div>
-          <h3 id="trivia-score-title" class="font-serif text-3xl font-bold text-silver-shine"></h3>
-          <p id="trivia-score-msg" class="text-sm text-silverBase/85"></p>
-          <button type="button" onclick="restartTrivia()" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-silverBase/40 text-silverLight text-xs font-semibold transition-all">
-            Volver a jugar
-          </button>
+        <div class="info-panel">
+          <h3>✨ Dress Code: Elegante &amp; Brillo</h3>
+          <p>Fucsia, plata, negro o tonos metalizados. ¡Que brille la noche!</p>
+          <div class="palette-swatches" aria-label="Paleta de colores sugerida">
+            <span class="swatch" style="background: #FF1E8A;" title="Fucsia"></span>
+            <span class="swatch" style="background: #E8EEF5;" title="Plata"></span>
+            <span class="swatch" style="background: #1B0612;" title="Negro"></span>
+            <span class="swatch" style="background: #B8C4D4;" title="Metalizado"></span>
+          </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- ==================== 12. FOOTER ==================== -->
-  <footer class="relative z-20 border-t border-silverBase/15 py-10 px-5 text-center bg-plumDeep/90">
-    <p class="font-script text-3xl text-silver-shine mb-1">Valentina • Mis 15</p>
-    <p class="text-xs text-silverBase/70 mt-3">
-      Hecho con <span class="text-fuchsiaBright">♥</span> por <strong>Tu Sobre Digital</strong>
-    </p>
-    <a href="https://instagram.com/tusobredigital" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-silverBase/20 text-xs text-silverLight transition-colors">
-      <i class="fa-brands fa-instagram text-fuchsiaSoft"></i>
-      <span>@tusobredigital</span>
-    </a>
-  </footer>
+    <!-- Mesa de regalos -->
+    <section class="glass-card">
+      <h2 class="section-title">Mesa de Regalos</h2>
+      <p class="section-sub">Tu presencia es mi mejor regalo, pero si querés hacerme un presente podés elegir una opción:</p>
 
-  <!-- Lightbox Modal for Gallery -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Vista previa de foto">
-    <button type="button" onclick="closeLightbox()" aria-label="Cerrar foto" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-fuchsiaGlow text-white text-lg flex items-center justify-center transition-colors">
-      ✕
-    </button>
-    <img id="lightbox-img" src="" alt="Foto ampliada" class="max-w-full max-h-[85vh] rounded-2xl border border-silverBase/30 shadow-2xl object-contain" />
+      <div class="gift-card">
+        <div>
+          <strong>✈️ Aporte para mi viaje de egresadas</strong>
+          <small>Sugerido: $25.000 • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+
+      <div class="gift-card">
+        <div>
+          <strong>💄 Kit de beauty &amp; accesorios</strong>
+          <small>Sugerido: $15.000 • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+
+      <div class="gift-card" style="margin-bottom: 0;">
+        <div>
+          <strong>🎁 Regalo libre</strong>
+          <small>El monto que vos quieras • Alias: VALE.QUINCE.15</small>
+        </div>
+        <button type="button" class="btn btn-silver btn-sm" onclick="copyAlias('VALE.QUINCE.15')">Copiar alias</button>
+      </div>
+    </section>
+
+    <!-- Mini Trivia -->
+    <section class="glass-card" style="text-align: center;">
+      <h2 class="section-title">¿Cuánto conocés a Vale?</h2>
+      <p class="section-sub">¿Cuál es mi plan favorito de fin de semana?</p>
+      <div class="trivia-options">
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Casi! Me encanta, pero no es lo primero.', this)">Maratón de pelis en casa</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Totalmente! Música, baile y juntada con amigos 💖', this)">Salir a bailar y juntada con amigos</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="answerTrivia('¡Rico, pero me gana la pista de baile!', this)">Merienda con tortas</button>
+      </div>
+      <div class="trivia-answer" id="triviaAnswer"></div>
+    </section>
+
+    <!-- Confirmación RSVP -->
+    <section id="rsvp" class="glass-card">
+      <h2 class="section-title">Confirmá tu Asistencia</h2>
+      <p class="section-sub">Completá tus datos para organizar la mesa y la pista.</p>
+
+      <form class="rsvp-form" onsubmit="submitRsvp(event)">
+        <input type="text" id="rsvpName" required placeholder="Tu nombre y apellido *" />
+        <select id="rsvpStatus">
+          <option value="¡Sí, voy a festejar!">¡Sí, voy a festejar!</option>
+          <option value="Voy acompañado/a">Voy acompañado/a</option>
+          <option value="No podré asistir esta vez">No podré asistir esta vez</option>
+        </select>
+        <input type="text" id="rsvpDiet" placeholder="¿Alguna restricción alimentaria? (opcional)" />
+        <input type="text" id="rsvpSong" placeholder="¿Qué canción no puede faltar en el baile?" />
+        <button type="submit" class="btn btn-silver" style="padding: 13px;">Enviar confirmación</button>
+      </form>
+      <div class="rsvp-success" id="rsvpSuccess"></div>
+    </section>
+
+    <footer>
+      Modelo creado con <a href="../../index.html">Tu Sobre Digital</a> • Invitaciones web interactivas
+    </footer>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-plumMid text-silverLight border border-fuchsiaSoft/60 px-5 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 text-center max-w-[90vw]">
-    ¡Listo!
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada de la invitación" />
   </div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // ---- Toast Helper ----
-    let toastTimeout;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
+    // Brillos plateados distribuidos en la pantalla
+    const sparklesLayer = document.getElementById("sparklesLayer");
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement("div");
+      dot.className = "sparkle-dot";
+      dot.style.left = `${(Math.random() * 98).toFixed(1)}%`;
+      dot.style.top = `${(Math.random() * 98).toFixed(1)}%`;
+      dot.style.animationDelay = `${(Math.random() * 3.8).toFixed(2)}s`;
+      dot.style.animationDuration = `${(2.8 + Math.random() * 2.2).toFixed(2)}s`;
+      sparklesLayer.appendChild(dot);
     }
 
-    // ---- Copy Alias Helper ----
-    function copyAlias(successMessage) {
-      const aliasText = document.getElementById('gift-alias').textContent.trim();
-      const ta = document.createElement('textarea');
-      ta.value = aliasText;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMessage || `¡Alias ${aliasText} copiado!`);
-      } catch (e) {
-        showToast('Alias listo para copiar');
-      }
-      document.body.removeChild(ta);
-    }
-
-    // ---- Synthesized Subtle Ambient Chime (Web Audio API, no broken mp3) ----
-    let audioCtx = null;
-    let musicInterval = null;
-    let isMusicPlaying = false;
-
-    function playChimeNote(freq, duration = 1.2) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    }
-
-    function startMusic() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
-        let step = 0;
-        isMusicPlaying = true;
-        updateMusicUI();
-        playChimeNote(notes[step % notes.length]);
-        musicInterval = setInterval(() => {
-          step++;
-          playChimeNote(notes[step % notes.length]);
-        }, 700);
-      } catch (e) {
-        isMusicPlaying = true;
-        updateMusicUI();
-      }
-    }
-
-    function stopMusic() {
-      isMusicPlaying = false;
-      clearInterval(musicInterval);
-      updateMusicUI();
+    let musicEnabled = false;
+    function enterInvitation(withMusic) {
+      musicEnabled = Boolean(withMusic);
+      updateMusicLabel();
+      document.getElementById("splashScreen").classList.add("hidden");
     }
 
     function toggleMusic() {
-      if (isMusicPlaying) {
-        stopMusic();
-        showToast('Música en pausa');
-      } else {
-        startMusic();
-        showToast('♪ Reproduciendo ambiente');
-      }
+      musicEnabled = !musicEnabled;
+      updateMusicLabel();
     }
 
-    function updateMusicUI() {
-      const btn = document.getElementById('music-toggle-btn');
-      const icon = document.getElementById('music-btn-icon');
-      const ring = document.getElementById('music-ring');
-      if (isMusicPlaying) {
-        btn.classList.add('spin-slow');
-        icon.className = 'fa-solid fa-compact-disc text-base';
-        ring.classList.remove('hidden');
-      } else {
-        btn.classList.remove('spin-slow');
-        icon.className = 'fa-solid fa-volume-xmark text-sm';
-        ring.classList.add('hidden');
-      }
+    function updateMusicLabel() {
+      document.getElementById("musicBtn").textContent = musicEnabled ? "🎵 Música: ON" : "🎵 Música: OFF";
     }
 
-    // ---- Welcome Splash Overlay ----
-    function enterInvitation(withMusic) {
-      const overlay = document.getElementById('welcome-overlay');
-      overlay.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => overlay.classList.add('hidden'), 700);
-      if (withMusic) startMusic();
+    // Cuenta regresiva
+    const eventTarget = new Date(Date.now() + 34 * 24 * 60 * 60 * 1000).getTime();
+    setInterval(() => {
+      const diff = Math.max(0, eventTarget - Date.now());
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }, 1000);
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
     }
 
-    // ---- Live Countdown Timer ----
-    const eventDate = new Date('2026-11-20T21:00:00-03:00');
-    function updateCountdown() {
-      const now = new Date();
-      let diff = eventDate - now;
-      if (diff <= 0) diff = 0;
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // ---- Google Calendar Link ----
-    (function setupCalendarLink() {
-      const title = encodeURIComponent('Mis 15 - Valentina');
-      const details = encodeURIComponent('¡Te espero para festejar mis 15 años! Dress Code: Elegante Sport.');
-      const location = encodeURIComponent('Salón Lumière - Eventos, Av. Italia 1450, Río Cuarto, Córdoba');
-      const dates = '20261121T000000Z/20261121T070000Z';
-      document.getElementById('gcal-link').href =
-        `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
-    })();
-
-    // ---- Gallery Lightbox ----
-    const galleryImages = Array.from(document.querySelectorAll('#gallery-grid img')).map((img) => img.src);
-    function openLightbox(index) {
-      const lb = document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src = galleryImages[index];
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
     function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
+      document.getElementById("lightbox").classList.remove("open");
     }
-    document.getElementById('lightbox').addEventListener('click', (e) => {
-      if (e.target.id === 'lightbox') closeLightbox();
-    });
 
-    // ---- RSVP Form ----
-    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+    function copyAlias(alias) {
+      navigator.clipboard.writeText(alias).then(() => {
+        alert(`Alias copiado: ${alias}`);
+      }).catch(() => {
+        prompt("Copiá el alias:", alias);
+      });
+    }
+
+    function answerTrivia(msg) {
+      document.getElementById("triviaAnswer").textContent = msg;
+    }
+
+    function submitRsvp(e) {
       e.preventDefault();
-      const name = document.getElementById('rsvp-name').value.trim();
-      const attend = document.getElementById('rsvp-attend').value;
-      const diet = document.getElementById('rsvp-diet').value;
-      const song = document.getElementById('rsvp-song').value.trim();
+      const name = document.getElementById("rsvpName").value.trim();
+      const status = document.getElementById("rsvpStatus").value;
+      const diet = document.getElementById("rsvpDiet").value.trim();
+      const song = document.getElementById("rsvpSong").value.trim();
 
-      let summary = `¡Gracias ${name}! Registramos que ${attend === 'Sí' ? 'vas a asistir' : 'no vas a poder ir'}.`;
-      if (attend === 'Sí' && diet !== 'Ninguna') summary += ` Menú: ${diet}.`;
-      if (song) summary += ` ¡Anotamos "${song}" para la pista!`;
+      let summary = `¡Listo, ${name}! Registramos: "${status}"`;
+      if (diet) summary += ` • Alimentación: ${diet}`;
+      if (song) summary += ` • Canción pedida: "${song}"`;
 
-      document.getElementById('rsvp-summary-text').textContent = summary;
-      document.getElementById('rsvp-form').classList.add('hidden');
-      document.getElementById('rsvp-confirmed').classList.remove('hidden');
-      showToast('¡Asistencia confirmada! 🎉');
-    });
-
-    function resetRsvp() {
-      document.getElementById('rsvp-form').reset();
-      document.getElementById('rsvp-form').classList.remove('hidden');
-      document.getElementById('rsvp-confirmed').classList.add('hidden');
+      const box = document.getElementById("rsvpSuccess");
+      box.style.display = "block";
+      box.textContent = summary;
+      e.target.reset();
     }
-
-    // ---- Mini Trivia ----
-    const triviaData = [
-      {
-        q: '¿Cuál es el color favorito de Valentina?',
-        options: ['Fucsia con brillos', 'Azul marino', 'Verde oliva'],
-        correct: 0,
-      },
-      {
-        q: '¿Qué no puede faltar en la fiesta?',
-        options: ['Bola de boliche y reggaetón', 'Música clásica toda la noche', 'Dormirse a las 12'],
-        correct: 0,
-      },
-      {
-        q: '¿Cuál es su plan ideal un domingo?',
-        options: ['Merendar con amigas', 'Madrugar a las 6 AM', 'Hacer tarea de matemática'],
-        correct: 0,
-      },
-    ];
-    let triviaIndex = 0;
-    let triviaScore = 0;
-    let triviaLocked = false;
-
-    function renderTrivia() {
-      const current = triviaData[triviaIndex];
-      document.getElementById('trivia-progress').textContent = `Pregunta ${triviaIndex + 1} de ${triviaData.length}`;
-      document.getElementById('trivia-question').textContent = current.q;
-      document.getElementById('trivia-feedback').textContent = '';
-      triviaLocked = false;
-
-      const optionsBox = document.getElementById('trivia-options');
-      optionsBox.innerHTML = '';
-      current.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = opt;
-        btn.className = 'w-full py-3 px-4 rounded-xl bg-plumDeep/60 hover:bg-fuchsiaGlow/40 border border-silverBase/25 text-silverLight text-sm font-medium transition-all';
-        btn.onclick = () => selectTriviaOption(i, btn);
-        optionsBox.appendChild(btn);
-      });
-    }
-
-    function selectTriviaOption(idx, btn) {
-      if (triviaLocked) return;
-      triviaLocked = true;
-      const current = triviaData[triviaIndex];
-      const fb = document.getElementById('trivia-feedback');
-      if (idx === current.correct) {
-        triviaScore++;
-        btn.classList.add('!bg-emerald-600/80', '!border-emerald-300');
-        fb.textContent = '¡Correcto! Me conocés súper bien 💖';
-        fb.className = 'text-xs sm:text-sm font-semibold text-emerald-300 min-h-[20px]';
-      } else {
-        btn.classList.add('!bg-rose-700/80', '!border-rose-300');
-        fb.textContent = `¡Casi! Era: "${current.options[current.correct]}"`;
-        fb.className = 'text-xs sm:text-sm font-semibold text-fuchsiaSoft min-h-[20px]';
-      }
-
-      setTimeout(() => {
-        triviaIndex++;
-        if (triviaIndex < triviaData.length) {
-          renderTrivia();
-        } else {
-          document.getElementById('trivia-container').classList.add('hidden');
-          document.getElementById('trivia-finish').classList.remove('hidden');
-          document.getElementById('trivia-score-title').textContent = `¡Sacaste ${triviaScore}/${triviaData.length}!`;
-          document.getElementById('trivia-score-msg').textContent =
-            triviaScore === 3
-              ? '¡Sos team VIP de Valentina! Te espero en primera fila.'
-              : '¡Buen intento! En la fiesta seguimos charlando y brindando.';
-        }
-      }, 1100);
-    }
-
-    function restartTrivia() {
-      triviaIndex = 0;
-      triviaScore = 0;
-      document.getElementById('trivia-container').classList.remove('hidden');
-      document.getElementById('trivia-finish').classList.add('hidden');
-      renderTrivia();
-    }
-    renderTrivia();
-
-    // ---- Scroll Reveal ----
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // ---- Falling Silver Glitter Particles (Canvas) ----
-    (function initGlitter() {
-      const canvas = document.getElementById('glitter-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const particles = Array.from({ length: 42 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.1 + 0.8,
-        speedY: Math.random() * 0.45 + 0.2,
-        speedX: (Math.random() - 0.5) * 0.25,
-        alpha: Math.random() * 0.65 + 0.25,
-        color: Math.random() > 0.3 ? '243, 244, 246' : '244, 114, 182',
-      }));
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          if (p.y > height) {
-            p.y = -5;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width) p.x = 0;
-          if (p.x < 0) p.x = width;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(animate);
-      }
-      animate();
-    })();
   </script>
 </body>
 </html>
