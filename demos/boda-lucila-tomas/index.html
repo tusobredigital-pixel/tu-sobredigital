@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Boda • Lucila &amp; Tomás | Tu Sobre Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --marfil: #FAF6F0;
+      --arena: #E8DEC8;
+      --dorado-suave: #DFBD82;
+      --oliva-oscuro: #24211A;
+      --vidrio-calido: rgba(31, 25, 19, 0.72);
+      --borde-calido: rgba(232, 222, 200, 0.34);
+      --texto-claro: #FAF7F2;
+      --texto-suave: #E7DEC9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--texto-claro);
+      background-color: var(--oliva-oscuro);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Video de fondo a pantalla completa */
+    .video-bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #1C1712;
+    }
+
+    .video-bg-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .video-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(223, 189, 130, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(22, 17, 13, 0.36) 0%, rgba(22, 17, 13, 0.72) 55%, rgba(16, 12, 9, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      border: 1px solid var(--borde-calido);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-glass {
+      background: rgba(26, 21, 16, 0.72);
+      color: var(--texto-claro);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-cream {
+      background: var(--marfil);
+      color: #241C14;
+      border-color: var(--marfil);
+    }
+
+    .btn-gold-outline {
+      background: rgba(223, 189, 130, 0.16);
+      color: var(--arena);
+      border-color: var(--dorado-suave);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    .card {
+      background: var(--vidrio-calido);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--borde-calido);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 22px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dorado-suave);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--marfil);
+      margin-bottom: 10px;
+    }
+
+    .date-line {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--arena);
+      margin-bottom: 16px;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--texto-claro);
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 222, 200, 0.25);
+      border-radius: 16px;
+      padding: 13px 6px;
+      text-align: center;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--dorado-suave);
+    }
+
+    .cd-box span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--texto-suave);
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--marfil);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 222, 200, 0.2);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .info-box h3 {
+      color: var(--dorado-suave);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      color: var(--texto-claro);
+      margin-bottom: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 222, 200, 0.18);
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+    }
+
+    .time-pill {
+      background: rgba(223, 189, 130, 0.22);
+      border: 1px solid rgba(223, 189, 130, 0.45);
+      color: var(--dorado-suave);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .gift-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 222, 200, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .gift-item strong {
+      display: block;
+      color: var(--marfil);
+      font-size: 0.94rem;
+    }
+
+    .gift-item small {
+      color: var(--texto-suave);
+      font-size: 0.82rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 222, 200, 0.28);
+      background: rgba(20, 15, 11, 0.78);
+      color: var(--texto-claro);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .rsvp-ok {
+      display: none;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(46, 204, 113, 0.18);
+      border: 1px solid rgba(110, 231, 160, 0.55);
+      color: #E7FCEB;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px 8px;
+      font-size: 0.84rem;
+      color: var(--arena);
+    }
+
+    footer a {
+      color: var(--marfil);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-bg-wrap">
+    <video id="bgWeddingVideo" autoplay loop muted playsinline>
+      <source src="fondoboda.TyL.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-scrim"></div>
+
+  <div class="container">
+    <div class="top-bar">
+      <a href="../../index.html" class="btn btn-glass btn-sm">← Volver a Tu Sobre Digital</a>
+      <button type="button" class="btn btn-glass btn-sm" id="soundBtn" onclick="toggleVideoSound()">
+        🔇 Sonido: OFF
+      </button>
+    </div>
+
+    <section class="card hero">
+      <div class="kicker">✦ Nos Casamos ✦</div>
+      <h1>Lucila &amp; Tomás</h1>
+      <div class="date-line">Sábado 18 de Octubre • 19:30 hs</div>
+      <p class="quote">
+        "Elegimos caminarnos a la par, reírnos en cada paso y celebrar este comienzo rodeados de quienes más queremos."
+      </p>
+
+      <div class="countdown">
+        <div class="cd-box"><strong id="w-days">--</strong><span>Días</span></div>
+        <div class="cd-box"><strong id="w-hours">--</strong><span>Hs</span></div>
+        <div class="cd-box"><strong id="w-mins">--</strong><span>Min</span></div>
+        <div class="cd-box"><strong id="w-secs">--</strong><span>Seg</span></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="#rsvp" class="btn btn-cream">Confirmar asistencia</a>
+        <a href="#lugar" class="btn btn-gold-outline">Ceremonia &amp; Fiesta</a>
+      </div>
+    </section>
+
+    <section id="lugar" class="card">
+      <h2>Ceremonia &amp; Celebración</h2>
+      <p class="sub">Te esperamos al atardecer para compartir la ceremonia y la fiesta.</p>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>🌿 Estancia El Roble</h3>
+          <p><strong>Sábado 18 de Octubre • 19:30 hs</strong><br>Camino Rural km 6, Río Cuarto, Córdoba.</p>
+          <a href="https://maps.google.com/?q=Rio+Cuarto+Cordoba" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">
+            Cómo llegar en Maps ↗
+          </a>
+        </div>
+
+        <div class="info-box">
+          <h3>✨ Dress Code</h3>
+          <p><strong>Elegante Campestre</strong><br>Traje o vestido formal con calzado cómodo para césped y jardín.</p>
+          <span style="font-size: 0.78rem; color: var(--arena);">Atardecer cálido • Llevá abrigo liviano para la noche</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cronograma</h2>
+      <p class="sub">Así se va a ir armando la jornada.</p>
+
+      <div class="timeline-item">
+        <div class="time-pill">19:30 hs</div>
+        <div>
+          <strong style="display: block; color: var(--marfil);">Recepción en el jardín</strong>
+          <span style="font-size: 0.85rem; color: var(--texto-suave);">Bienvenida con luz de atardecer y trago de recepción.</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="time-pill">20:15 hs</div>
+        <div>
+          <strong style="display: block; color: var(--marfil);">Ceremonia</strong>
+          <span style="font-size: 0.85rem; color: var(--texto-suave);">El "sí" rodeados de familia y amigos.</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" style="margin-bottom: 0;">
+        <div class="time-pill">21:30 hs</div>
+        <div>
+          <strong style="display: block; color: var(--marfil);">Cena &amp; Fiesta</strong>
+          <span style="font-size: 0.85rem; color: var(--texto-suave);">Brindis, música y baile bajo las estrellas.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mesa de Regalos</h2>
+      <p class="sub">Lo más importante es que estés. Si querés hacernos un regalo, podés elegir una opción:</p>
+
+      <div class="gift-item">
+        <div>
+          <strong>✈️ Aporte para la luna de miel</strong>
+          <small>Sugerido: $35.000 • Alias: LUCILAYTOMAS.BODA</small>
+        </div>
+        <button type="button" class="btn btn-cream btn-sm" onclick="copyAlias('LUCILAYTOMAS.BODA')">Copiar alias</button>
+      </div>
+
+      <div class="gift-item">
+        <div>
+          <strong>🍷 Cena romántica en el viaje</strong>
+          <small>Sugerido: $25.000 • Alias: LUCILAYTOMAS.BODA</small>
+        </div>
+        <button type="button" class="btn btn-cream btn-sm" onclick="copyAlias('LUCILAYTOMAS.BODA')">Copiar alias</button>
+      </div>
+
+      <div class="gift-item" style="margin-bottom: 0;">
+        <div>
+          <strong>🏡 Equipamiento para nuestro hogar</strong>
+          <small>Monto libre • Alias: LUCILAYTOMAS.BODA</small>
+        </div>
+        <button type="button" class="btn btn-cream btn-sm" onclick="copyAlias('LUCILAYTOMAS.BODA')">Copiar alias</button>
+      </div>
+    </section>
+
+    <section id="rsvp" class="card">
+      <h2>Confirmá tu Asistencia</h2>
+      <p class="sub">Ayudanos a preparar todo contándonos si venís.</p>
+
+      <form onsubmit="submitRsvp(event)">
+        <input type="text" id="wName" required placeholder="Nombre y apellido *" />
+        <select id="wStatus">
+          <option value="¡Sí, ahí estaremos!">¡Sí, ahí estaremos!</option>
+          <option value="Confirmo por dos personas">Confirmo por dos personas</option>
+          <option value="No podremos asistir, ¡felicidades!">No podremos asistir, ¡felicidades!</option>
+        </select>
+        <input type="text" id="wDiet" placeholder="Menú especial / restricción alimentaria (opcional)" />
+        <input type="text" id="wSong" placeholder="¿Qué canción no puede faltar en la fiesta?" />
+        <button type="submit" class="btn btn-cream" style="padding: 13px;">Enviar confirmación</button>
+      </form>
+      <div class="rsvp-ok" id="wRsvpOk"></div>
+    </section>
+
+    <footer>
+      Modelo creado con <a href="../../index.html">Tu Sobre Digital</a> • Invitaciones web interactivas
+    </footer>
+  </div>
+
+  <script>
+    const weddingVideo = document.getElementById("bgWeddingVideo");
+    const soundBtn = document.getElementById("soundBtn");
+
+    function toggleVideoSound() {
+      weddingVideo.muted = !weddingVideo.muted;
+      if (!weddingVideo.muted) {
+        weddingVideo.play().catch(() => {});
+        soundBtn.textContent = "🔊 Sonido: ON";
+      } else {
+        soundBtn.textContent = "🔇 Sonido: OFF";
+      }
+    }
+
+    const weddingTarget = new Date(Date.now() + 52 * 24 * 60 * 60 * 1000).getTime();
+    setInterval(() => {
+      const diff = Math.max(0, weddingTarget - Date.now());
+      document.getElementById("w-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("w-hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("w-mins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("w-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }, 1000);
+
+    function copyAlias(alias) {
+      navigator.clipboard.writeText(alias).then(() => {
+        alert(`Alias copiado: ${alias}`);
+      }).catch(() => {
+        prompt("Copiá el alias:", alias);
+      });
+    }
+
+    function submitRsvp(e) {
+      e.preventDefault();
+      const name = document.getElementById("wName").value.trim();
+      const status = document.getElementById("wStatus").value;
+      const diet = document.getElementById("wDiet").value.trim();
+      const song = document.getElementById("wSong").value.trim();
+
+      let msg = `¡Gracias, ${name}! Registramos: "${status}"`;
+      if (diet) msg += ` • Alimentación: ${diet}`;
+      if (song) msg += ` • Tema para la fiesta: "${song}"`;
+
+      const okBox = document.getElementById("wRsvpOk");
+      okBox.style.display = "block";
+      okBox.textContent = msg;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
