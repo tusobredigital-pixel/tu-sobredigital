@@ -13,7 +13,6 @@
       --azul: #0066B3;
       --amarillo: #FFD100;
       --verde: #00A859;
-      --celeste: #E8F5FF;
       --blanco: #FFFFFF;
       --oscuro: #162436;
       --texto-muted: #4B5B6E;
@@ -40,6 +39,121 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+    }
+
+    /* Pantalla de bienvenida (permite disparar música y globos en el primer clic) */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 209, 0, 0.45), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(0, 168, 89, 0.3), transparent 40%),
+        linear-gradient(160deg, #0066B3 0%, #004A82 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      background: var(--blanco);
+      border: 5px solid var(--amarillo);
+      border-radius: 30px;
+      padding: 36px 26px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      color: var(--rojo);
+      text-shadow: 2px 2px 0 var(--amarillo);
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: var(--texto-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    /* Capa de globos animados */
+    .balloons-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 58px;
+      height: 72px;
+      border-radius: 50% 50% 48% 48%;
+      opacity: 0.94;
+      box-shadow: inset -8px -10px 14px rgba(0, 0, 0, 0.16), inset 6px 8px 14px rgba(255, 255, 255, 0.45);
+      animation: floatUp linear forwards;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 9px solid currentColor;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -54px;
+      left: 50%;
+      width: 2px;
+      height: 48px;
+      background: rgba(22, 36, 54, 0.35);
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-4deg);
+        opacity: 0.98;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(5deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-130vh) translateX(-14px) rotate(-5deg);
+        opacity: 0;
+      }
+    }
+
+    /* Reproductor oculto de YouTube para música de fondo */
+    #yt-audio-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      bottom: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
     /* Banderines estilo circo / Piñón Fijo */
@@ -142,7 +256,6 @@
 
     .card-red { border-color: var(--rojo); }
     .card-green { border-color: var(--verde); }
-    .card-yellow { border-color: #F2B705; }
 
     .hero {
       text-align: center;
@@ -202,6 +315,20 @@
       margin: 0 auto 20px;
     }
 
+    .song-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6CC;
+      border: 2px solid var(--amarillo);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      color: var(--oscuro);
+      margin-bottom: 18px;
+    }
+
     /* Cuenta regresiva */
     .countdown {
       display: grid;
@@ -251,38 +378,6 @@
       font-size: 0.92rem;
       color: var(--texto-muted);
       margin-bottom: 18px;
-    }
-
-    /* Reproductor de canción */
-    .song-quote {
-      background: #FFF6CC;
-      border-left: 5px solid var(--rojo);
-      border-radius: 14px;
-      padding: 12px 16px;
-      text-align: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.02rem;
-      color: var(--oscuro);
-      margin-bottom: 14px;
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 3px solid var(--amarillo);
-      background: #000;
-      margin-bottom: 12px;
-    }
-
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
     }
 
     /* Info Grid */
@@ -397,6 +492,27 @@
   </style>
 </head>
 <body>
+  <!-- Pantalla de bienvenida -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="badge" style="margin-bottom: 10px;">🎈 Invitación Especial</div>
+      <h2>¡Ciro cumple 3!</h2>
+      <p>Tocá el botón para abrir la invitación con música y globos.</p>
+      <button type="button" class="btn btn-red" style="width: 100%; font-size: 1.05rem; padding: 14px;" onclick="abrirInvitacion(true)">
+        🎉 Entrar con música
+      </button>
+      <button type="button" class="btn btn-white btn-sm" style="width: 100%; margin-top: 10px;" onclick="abrirInvitacion(false)">
+        Entrar sin música
+      </button>
+    </div>
+  </div>
+
+  <!-- Capa donde salen los globos -->
+  <div class="balloons-layer" id="balloonsLayer" aria-hidden="true"></div>
+
+  <!-- Reproductor de audio oculto (YouTube API) -->
+  <div id="yt-audio-player"></div>
+
   <div class="bunting" aria-hidden="true">
     <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
     <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
@@ -406,7 +522,9 @@
   <div class="container">
     <div class="top-bar">
       <a href="../../index.html" class="btn btn-white btn-sm">← Volver a Tu Sobre Digital</a>
-      <a href="#cancion" class="btn btn-yellow btn-sm">🎵 Escuchar canción</a>
+      <button type="button" class="btn btn-yellow btn-sm" id="musicToggle" onclick="toggleMusica()">
+        🎵 Música: OFF
+      </button>
     </div>
 
     <!-- Portada -->
@@ -419,6 +537,10 @@
         ¡Vení a jugar, cantar, mojarte y festejar una tarde llena de colores y sonrisas!
       </p>
 
+      <div class="song-pill">
+        🌙 “Una luna en la laguna, nunca es una, sino dos…”
+      </div>
+
       <div class="countdown" id="countdown">
         <div class="cd-box"><strong id="c-days">--</strong><span>Días</span></div>
         <div class="cd-box"><strong id="c-hours">--</strong><span>Hs</span></div>
@@ -429,31 +551,6 @@
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
         <a href="#rsvp" class="btn btn-red">✅ Confirmar asistencia</a>
         <a href="#lugar" class="btn btn-blue">📍 Ver dirección</a>
-      </div>
-    </section>
-
-    <!-- Canción: Una Luna en la Laguna -->
-    <section id="cancion" class="card card-yellow">
-      <h2>🎵 Una Luna en la Laguna</h2>
-      <p class="section-sub">Dalé play para cantar juntos el estribillo de Piñón Fijo.</p>
-
-      <div class="song-quote">
-        “Una luna en la laguna, nunca es una, sino dos…” 🌙
-      </div>
-
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/0heXU8cx5Ug?start=10&rel=0"
-          title="Piñon Fijo - Una Luna en la Laguna (Oficial HD)"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-
-      <div style="text-align: center;">
-        <a href="https://www.youtube.com/watch?v=0heXU8cx5Ug" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-sm">
-          Abrir en YouTube ↗
-        </a>
       </div>
     </section>
 
@@ -536,7 +633,90 @@
     </footer>
   </div>
 
+  <!-- Carga de YouTube IFrame API para reproducir solo el audio de fondo -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
+    let ytPlayer = null;
+    let musicPlaying = false;
+    let pendingAutoPlay = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("yt-audio-player", {
+        height: "1",
+        width: "1",
+        videoId: "0heXU8cx5Ug",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: "0heXU8cx5Ug",
+          start: 10,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            if (pendingAutoPlay) {
+              iniciarMusica();
+              pendingAutoPlay = false;
+            }
+          }
+        }
+      });
+    }
+
+    function iniciarMusica() {
+      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+        ytPlayer.seekTo(10, true);
+        ytPlayer.playVideo();
+        musicPlaying = true;
+        document.getElementById("musicToggle").textContent = "🔊 Música: ON";
+      } else {
+        pendingAutoPlay = true;
+      }
+    }
+
+    function pausarMusica() {
+      if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
+      musicPlaying = false;
+      document.getElementById("musicToggle").textContent = "🔇 Música: OFF";
+    }
+
+    function toggleMusica() {
+      if (musicPlaying) {
+        pausarMusica();
+      } else {
+        iniciarMusica();
+      }
+    }
+
+    function lanzarGlobos(cantidad = 28) {
+      const layer = document.getElementById("balloonsLayer");
+      const colores = ["#E30613", "#0066B3", "#FFD100", "#00A859"];
+
+      for (let i = 0; i < cantidad; i++) {
+        const b = document.createElement("div");
+        const color = colores[i % colores.length];
+        b.className = "balloon";
+        b.style.background = color;
+        b.style.color = color;
+        b.style.left = `${(Math.random() * 94).toFixed(1)}%`;
+        b.style.animationDuration = `${(4.2 + Math.random() * 3.8).toFixed(2)}s`;
+        b.style.animationDelay = `${(Math.random() * 1.6).toFixed(2)}s`;
+        layer.appendChild(b);
+        setTimeout(() => b.remove(), 9500);
+      }
+    }
+
+    function abrirInvitacion(conMusica) {
+      document.getElementById("welcomeOverlay").classList.add("hidden");
+      lanzarGlobos(32);
+      if (conMusica) {
+        iniciarMusica();
+      }
+    }
+
     // Cuenta regresiva al sábado 9 de enero de 2027 a las 15:30 hs (Argentina UTC-3)
     const cumpleDate = new Date("2027-01-09T15:30:00-03:00").getTime();
 
@@ -569,6 +749,7 @@
       const okBox = document.getElementById("rsvpOk");
       okBox.style.display = "block";
       okBox.textContent = texto;
+      lanzarGlobos(18);
       e.target.reset();
     }
   </script>
