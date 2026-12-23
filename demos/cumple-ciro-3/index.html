@@ -18,15 +18,8 @@
       --texto-muted: #4B5B6E;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -41,7 +34,6 @@
       position: relative;
     }
 
-    /* Pantalla de bienvenida (permite disparar música y globos en el primer clic) */
     .welcome-overlay {
       position: fixed;
       inset: 0;
@@ -88,7 +80,6 @@
       margin-bottom: 22px;
     }
 
-    /* Capa de globos animados */
     .balloons-layer {
       position: fixed;
       inset: 0;
@@ -131,32 +122,11 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(-4deg);
-        opacity: 0.98;
-      }
-      50% {
-        transform: translateY(-55vh) translateX(18px) rotate(5deg);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(-130vh) translateX(-14px) rotate(-5deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0.98; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(5deg); opacity: 0.95; }
+      100% { transform: translateY(-130vh) translateX(-14px) rotate(-5deg); opacity: 0; }
     }
 
-    /* Reproductor oculto de YouTube para música de fondo */
-    #yt-audio-player {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      bottom: 0;
-      left: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Banderines estilo circo / Piñón Fijo */
     .bunting {
       position: sticky;
       top: 0;
@@ -168,336 +138,129 @@
       pointer-events: none;
     }
 
-    .flag {
-      flex: 1;
-      height: 22px;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-    }
-
+    .flag { flex: 1; height: 22px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
     .flag:nth-child(4n+1) { background: var(--rojo); }
     .flag:nth-child(4n+2) { background: var(--amarillo); }
     .flag:nth-child(4n+3) { background: var(--azul); }
     .flag:nth-child(4n+4) { background: var(--verde); }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 18px 72px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px 18px 72px; position: relative; z-index: 1; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.94rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px;
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.94rem;
+      text-decoration: none; border: none; cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.84rem;
-    }
-
-    .btn-white {
-      background: var(--blanco);
-      color: var(--azul);
-      border: 2px solid var(--azul);
-    }
-
-    .btn-red {
-      background: var(--rojo);
-      color: var(--blanco);
-      box-shadow: 0 8px 18px rgba(227, 6, 19, 0.28);
-    }
-
-    .btn-blue {
-      background: var(--azul);
-      color: var(--blanco);
-      box-shadow: 0 8px 18px rgba(0, 102, 179, 0.26);
-    }
-
-    .btn-yellow {
-      background: var(--amarillo);
-      color: var(--oscuro);
-      box-shadow: 0 8px 18px rgba(255, 209, 0, 0.35);
-    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+    .btn-white { background: var(--blanco); color: var(--azul); border: 2px solid var(--azul); }
+    .btn-red { background: var(--rojo); color: var(--blanco); box-shadow: 0 8px 18px rgba(227, 6, 19, 0.28); }
+    .btn-blue { background: var(--azul); color: var(--blanco); box-shadow: 0 8px 18px rgba(0, 102, 179, 0.26); }
+    .btn-yellow { background: var(--amarillo); color: var(--oscuro); box-shadow: 0 8px 18px rgba(255, 209, 0, 0.35); }
 
     .card {
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 26px;
-      padding: 26px 22px;
-      margin-bottom: 18px;
-      border: 3px solid var(--azul);
-      box-shadow: 0 12px 28px rgba(0, 56, 107, 0.12);
+      background: rgba(255, 255, 255, 0.94); border-radius: 26px; padding: 26px 22px;
+      margin-bottom: 18px; border: 3px solid var(--azul); box-shadow: 0 12px 28px rgba(0, 56, 107, 0.12);
     }
 
     .card-red { border-color: var(--rojo); }
     .card-green { border-color: var(--verde); }
 
     .hero {
-      text-align: center;
-      padding: 32px 20px;
+      text-align: center; padding: 32px 20px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FFF9DF 100%);
       border: 4px solid var(--rojo);
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--azul);
-      color: var(--amarillo);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.84rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--azul); color: var(--amarillo);
+      font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.84rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 12px;
     }
 
     h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      line-height: 1.04;
-      color: var(--rojo);
-      text-shadow: 2px 2px 0 var(--amarillo);
-      margin-bottom: 8px;
+      font-family: 'Fredoka', sans-serif; font-size: clamp(2.5rem, 8vw, 4rem);
+      line-height: 1.04; color: var(--rojo); text-shadow: 2px 2px 0 var(--amarillo); margin-bottom: 8px;
     }
 
     .age-pill {
-      display: inline-block;
-      background: var(--verde);
-      color: var(--blanco);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      padding: 6px 18px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-block; background: var(--verde); color: var(--blanco);
+      font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 700;
+      padding: 6px 18px; border-radius: 999px; margin-bottom: 14px;
     }
 
-    .hero-date {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--azul);
-      margin-bottom: 6px;
-    }
-
-    .hero-sub {
-      color: var(--texto-muted);
-      font-size: 0.94rem;
-      max-width: 480px;
-      margin: 0 auto 20px;
-    }
+    .hero-date { font-weight: 700; font-size: 1.02rem; color: var(--azul); margin-bottom: 6px; }
+    .hero-sub { color: var(--texto-muted); font-size: 0.94rem; max-width: 480px; margin: 0 auto 20px; }
 
     .song-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFF6CC;
-      border: 2px solid var(--amarillo);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.88rem;
-      color: var(--oscuro);
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FFF6CC; border: 2px solid var(--amarillo); border-radius: 999px;
+      padding: 7px 14px; font-family: 'Fredoka', sans-serif; font-size: 0.88rem;
+      color: var(--oscuro); margin-bottom: 18px;
     }
 
-    /* Cuenta regresiva */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 480px;
-      margin: 0 auto 22px;
-    }
-
-    .cd-box {
-      border-radius: 18px;
-      padding: 12px 6px;
-      text-align: center;
-      color: var(--blanco);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    }
-
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 480px; margin: 0 auto 22px; }
+    .cd-box { border-radius: 18px; padding: 12px 6px; text-align: center; color: var(--blanco); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
     .cd-box:nth-child(1) { background: var(--rojo); }
     .cd-box:nth-child(2) { background: var(--azul); }
     .cd-box:nth-child(3) { background: var(--verde); }
     .cd-box:nth-child(4) { background: #F2B705; color: var(--oscuro); }
+    .cd-box strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.6rem; line-height: 1.1; }
+    .cd-box span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 
-    .cd-box strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.6rem;
-      line-height: 1.1;
-    }
+    h2 { font-family: 'Fredoka', sans-serif; font-size: 1.7rem; color: var(--azul); text-align: center; margin-bottom: 6px; }
+    .section-sub { text-align: center; font-size: 0.92rem; color: var(--texto-muted); margin-bottom: 18px; }
 
-    .cd-box span {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.7rem;
-      color: var(--azul);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--texto-muted);
-      margin-bottom: 18px;
-    }
-
-    /* Info Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .info-box {
-      background: #F4FAFF;
-      border: 2px solid #CFE8FF;
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    .info-box h3 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--rojo);
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .info-box p {
-      font-size: 0.9rem;
-      color: var(--oscuro);
-      margin-bottom: 12px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .info-box { background: #F4FAFF; border: 2px solid #CFE8FF; border-radius: 18px; padding: 18px; }
+    .info-box h3 { font-family: 'Fredoka', sans-serif; color: var(--rojo); font-size: 1.12rem; margin-bottom: 6px; }
+    .info-box p { font-size: 0.9rem; color: var(--oscuro); margin-bottom: 12px; }
 
     .highlight-bring {
-      background: #E9F9F0;
-      border: 2px dashed var(--verde);
-      border-radius: 18px;
-      padding: 16px 18px;
-      text-align: center;
-      margin-top: 14px;
+      background: #E9F9F0; border: 2px dashed var(--verde); border-radius: 18px;
+      padding: 16px 18px; text-align: center; margin-top: 14px;
     }
+    .highlight-bring strong { display: block; font-family: 'Fredoka', sans-serif; color: var(--verde); font-size: 1.1rem; margin-bottom: 4px; }
 
-    .highlight-bring strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      color: var(--verde);
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
-
-    /* RSVP */
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--azul);
-      margin-bottom: 4px;
-    }
-
+    form { display: flex; flex-direction: column; gap: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--azul); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid #CBDCEB;
-      background: var(--blanco);
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--oscuro);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--azul);
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid #CBDCEB;
+      background: var(--blanco); font-family: inherit; font-size: 0.94rem; color: var(--oscuro);
     }
 
     .rsvp-ok {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      background: #E6F8EE;
-      border: 2px solid var(--verde);
-      color: #0E623A;
-      font-weight: 700;
-      text-align: center;
-      font-size: 0.92rem;
+      display: none; margin-top: 14px; padding: 14px; border-radius: 16px;
+      background: #E6F8EE; border: 2px solid var(--verde); color: #0E623A;
+      font-weight: 700; text-align: center; font-size: 0.92rem;
     }
 
-    footer {
-      text-align: center;
-      padding: 18px 10px 6px;
-      font-size: 0.85rem;
-      color: var(--texto-muted);
-    }
-
-    footer a {
-      color: var(--azul);
-      font-weight: 700;
-    }
+    footer { text-align: center; padding: 18px 10px 6px; font-size: 0.85rem; color: var(--texto-muted); }
+    footer a { color: var(--azul); font-weight: 700; }
 
     @media (max-width: 600px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .cd-box strong {
-        font-size: 1.35rem;
-      }
+      .grid-2 { grid-template-columns: 1fr; }
+      .cd-box strong { font-size: 1.35rem; }
     }
   </style>
 </head>
 <body>
-  <!-- Pantalla de bienvenida -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cancion%20luna%20en%20la%20laguna.mp4" type="video/mp4" />
+    <source src="cancion luna en la laguna.mp4" type="video/mp4" />
+  </audio>
+
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-card">
       <div class="badge" style="margin-bottom: 10px;">🎈 Invitación Especial</div>
       <h2>¡Ciro cumple 3!</h2>
-      <p>Tocá el botón para abrir la invitación con música y globos.</p>
+      <p>Tocá para abrir la invitación con música y globos.</p>
       <button type="button" class="btn btn-red" style="width: 100%; font-size: 1.05rem; padding: 14px;" onclick="abrirInvitacion(true)">
         🎉 Entrar con música
       </button>
@@ -507,11 +270,7 @@
     </div>
   </div>
 
-  <!-- Capa donde salen los globos -->
   <div class="balloons-layer" id="balloonsLayer" aria-hidden="true"></div>
-
-  <!-- Reproductor de audio oculto (YouTube API) -->
-  <div id="yt-audio-player"></div>
 
   <div class="bunting" aria-hidden="true">
     <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
@@ -523,23 +282,17 @@
     <div class="top-bar">
       <a href="../../index.html" class="btn btn-white btn-sm">← Volver a Tu Sobre Digital</a>
       <button type="button" class="btn btn-yellow btn-sm" id="musicToggle" onclick="toggleMusica()">
-        🎵 Música: OFF
+        🔇 Música: OFF
       </button>
     </div>
 
-    <!-- Portada -->
     <section class="card hero">
       <div class="badge">🎈 Temática Piñón Fijo</div>
       <h1>Ciro</h1>
       <div class="age-pill">¡Cumple 3 años!</div>
       <div class="hero-date">Sábado 9 de enero de 2027 • 15:30 hs a 20:00 hs</div>
-      <p class="hero-sub">
-        ¡Vení a jugar, cantar, mojarte y festejar una tarde llena de colores y sonrisas!
-      </p>
-
-      <div class="song-pill">
-        🌙 “Una luna en la laguna, nunca es una, sino dos…”
-      </div>
+      <p class="hero-sub">¡Vení a jugar, cantar, mojarte y festejar una tarde llena de colores y sonrisas!</p>
+      <div class="song-pill">🌙 “Una luna en la laguna, nunca es una, sino dos…”</div>
 
       <div class="countdown" id="countdown">
         <div class="cd-box"><strong id="c-days">--</strong><span>Días</span></div>
@@ -554,49 +307,36 @@
       </div>
     </section>
 
-    <!-- Lugar y detalles -->
     <section id="lugar" class="card card-green">
       <h2>📍 ¿Cuándo y dónde?</h2>
       <p class="section-sub">Guardate la fecha y traé muchas ganas de divertirte.</p>
-
       <div class="grid-2">
         <div class="info-box">
           <h3>📅 Fecha y horario</h3>
-          <p>
-            <strong>Sábado 9 de enero de 2027</strong><br>
-            De 15:30 hs a 20:00 hs
-          </p>
+          <p><strong>Sábado 9 de enero de 2027</strong><br>De 15:30 hs a 20:00 hs</p>
         </div>
-
         <div class="info-box">
           <h3>🏡 Dirección</h3>
-          <p>
-            <strong>Luis Reinaudi 1070</strong><br>
-            Río Cuarto, Córdoba
-          </p>
+          <p><strong>Luis Reinaudi 1070</strong><br>Río Cuarto, Córdoba</p>
           <a href="https://maps.google.com/?q=Luis+Reinaudi+1070,+Rio+Cuarto,+Cordoba" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">
             Abrir en Google Maps ↗
           </a>
         </div>
       </div>
-
       <div class="highlight-bring">
         <strong>🩳 ¡No te olvides de traer!</strong>
         <span>Malla y protector solar para disfrutar al máximo la tarde de agua y sol.</span>
       </div>
     </section>
 
-    <!-- Confirmación de asistencia -->
     <section id="rsvp" class="card card-red">
       <h2>✅ Confirmá tu asistencia</h2>
       <p class="section-sub">Por favor completá estos datos para esperarlos a todos.</p>
-
       <form onsubmit="confirmarAsistencia(event)">
         <div>
           <label for="nombre">Nombre y apellido *</label>
           <input type="text" id="nombre" required placeholder="Ej: Lucas Pérez y familia" />
         </div>
-
         <div>
           <label for="asistencia">¿Venís a festejar? *</label>
           <select id="asistencia" required>
@@ -604,97 +344,50 @@
             <option value="No podremos asistir esta vez">No podremos asistir esta vez</option>
           </select>
         </div>
-
         <div>
           <label for="cantidad">¿Cuántas personas asisten? (adultos y niños)</label>
           <input type="number" id="cantidad" min="1" max="15" value="2" />
         </div>
-
         <div>
           <label for="restriccion">¿Alguna alergia o dieta especial? (opcional)</label>
           <input type="text" id="restriccion" placeholder="Ej: celíaco, sin lactosa, etc." />
         </div>
-
         <div>
           <label for="mensaje">Dejale un saludito a Ciro (opcional)</label>
           <textarea id="mensaje" rows="2" placeholder="¡Feliz cumple Ciro!"></textarea>
         </div>
-
-        <button type="submit" class="btn btn-red" style="width: 100%; padding: 13px;">
-          Enviar confirmación
-        </button>
+        <button type="submit" class="btn btn-red" style="width: 100%; padding: 13px;">Enviar confirmación</button>
       </form>
-
       <div class="rsvp-ok" id="rsvpOk"></div>
     </section>
 
-    <footer>
-      Modelo creado con <a href="../../index.html">Tu Sobre Digital</a> • Invitaciones web interactivas
-    </footer>
+    <footer>Modelo creado con <a href="../../index.html">Tu Sobre Digital</a> • Invitaciones web interactivas</footer>
   </div>
 
-  <!-- Carga de YouTube IFrame API para reproducir solo el audio de fondo -->
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    let ytPlayer = null;
-    let musicPlaying = false;
-    let pendingAutoPlay = false;
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
 
-    function onYouTubeIframeAPIReady() {
-      ytPlayer = new YT.Player("yt-audio-player", {
-        height: "1",
-        width: "1",
-        videoId: "0heXU8cx5Ug",
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          loop: 1,
-          playlist: "0heXU8cx5Ug",
-          start: 10,
-          playsinline: 1
-        },
-        events: {
-          onReady: () => {
-            if (pendingAutoPlay) {
-              iniciarMusica();
-              pendingAutoPlay = false;
-            }
-          }
-        }
+    function iniciarMusica() {
+      bgMusic.play().then(() => {
+        musicToggle.textContent = "🔊 Música: ON";
+      }).catch(() => {
+        musicToggle.textContent = "🔇 Música: OFF";
       });
     }
 
-    function iniciarMusica() {
-      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
-        ytPlayer.seekTo(10, true);
-        ytPlayer.playVideo();
-        musicPlaying = true;
-        document.getElementById("musicToggle").textContent = "🔊 Música: ON";
-      } else {
-        pendingAutoPlay = true;
-      }
-    }
-
-    function pausarMusica() {
-      if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
-        ytPlayer.pauseVideo();
-      }
-      musicPlaying = false;
-      document.getElementById("musicToggle").textContent = "🔇 Música: OFF";
-    }
-
     function toggleMusica() {
-      if (musicPlaying) {
-        pausarMusica();
-      } else {
+      if (bgMusic.paused) {
         iniciarMusica();
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = "🔇 Música: OFF";
       }
     }
 
-    function lanzarGlobos(cantidad = 28) {
+    function lanzarGlobos(cantidad = 32) {
       const layer = document.getElementById("balloonsLayer");
       const colores = ["#E30613", "#0066B3", "#FFD100", "#00A859"];
-
       for (let i = 0; i < cantidad; i++) {
         const b = document.createElement("div");
         const color = colores[i % colores.length];
@@ -711,15 +404,11 @@
 
     function abrirInvitacion(conMusica) {
       document.getElementById("welcomeOverlay").classList.add("hidden");
-      lanzarGlobos(32);
-      if (conMusica) {
-        iniciarMusica();
-      }
+      lanzarGlobos(36);
+      if (conMusica) iniciarMusica();
     }
 
-    // Cuenta regresiva al sábado 9 de enero de 2027 a las 15:30 hs (Argentina UTC-3)
     const cumpleDate = new Date("2027-01-09T15:30:00-03:00").getTime();
-
     function actualizarCountdown() {
       const diff = Math.max(0, cumpleDate - Date.now());
       document.getElementById("c-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
@@ -727,7 +416,6 @@
       document.getElementById("c-mins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
       document.getElementById("c-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     }
-
     actualizarCountdown();
     setInterval(actualizarCountdown, 1000);
 
@@ -740,9 +428,7 @@
       const mensaje = document.getElementById("mensaje").value.trim();
 
       let texto = `¡Gracias, ${nombre}! Registramos: "${asistencia}"`;
-      if (asistencia.includes("Sí")) {
-        texto += ` (${cantidad} ${cantidad === "1" ? "persona" : "personas"})`;
-      }
+      if (asistencia.includes("Sí")) texto += ` (${cantidad} ${cantidad === "1" ? "persona" : "personas"})`;
       if (restriccion) texto += ` • Dieta: ${restriccion}`;
       if (mensaje) texto += ` • Saludito: "${mensaje}"`;
 
