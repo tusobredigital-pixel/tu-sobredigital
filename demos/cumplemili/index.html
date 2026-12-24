@@ -1,601 +1,184 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mili • Mis 22 Años | Tu Sobre Digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --rosa-suave: #F9DCE6;
-      --rosa-fuerte: #D96B94;
-      --bordo-girly: #4A1829;
-      --dorado-1: #FFF3C4;
-      --dorado-2: #E5BE75;
-      --dorado-3: #B98838;
-      --crema: #FFF9FB;
-      --vidrio: rgba(45, 16, 28, 0.62);
-      --borde-oro: rgba(229, 190, 117, 0.55);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--crema);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      background: #240D16;
-    }
-
-    /* Fondo real de Mili con difuminación que respira por momentos */
-    .bg-photo {
-      position: fixed;
-      inset: -18px;
-      z-index: 0;
-      background: url("fondocumplemili.jpg") center / cover no-repeat;
-      filter: blur(7px) saturate(1.12) brightness(0.76);
-      transform: scale(1.06);
-      animation: bgBreath 9s ease-in-out infinite;
-    }
-
-    .bg-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 22%, rgba(255, 224, 236, 0.24), transparent 55%),
-        linear-gradient(180deg, rgba(38, 12, 23, 0.52) 0%, rgba(58, 19, 36, 0.68) 100%);
-      animation: veilPeek 9s ease-in-out infinite;
-    }
-
-    @keyframes bgBreath {
-      0%, 100% { filter: blur(9px) saturate(1.1) brightness(0.72); transform: scale(1.08); }
-      50% { filter: blur(1.5px) saturate(1.22) brightness(0.92); transform: scale(1.02); }
-    }
-
-    @keyframes veilPeek {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.42; }
-    }
-
-    /* Destellos girly */
-    .sparkles-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .sparkle {
-      position: absolute;
-      color: var(--dorado-1);
-      text-shadow: 0 0 10px rgba(229, 190, 117, 0.9);
-      animation: sparkleFloat linear infinite;
-    }
-
-    @keyframes sparkleFloat {
-      0% { transform: translateY(105vh) scale(0.6) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.95; }
-      85% { opacity: 0.85; }
-      100% { transform: translateY(-12vh) scale(1.2) rotate(180deg); opacity: 0; }
-    }
-
-    /* Tipografía con brillos dorados */
-    .gold-foil {
-      background: linear-gradient(115deg, #B98838 0%, #FFF3C4 28%, #E5BE75 50%, #FFF7DB 72%, #B98838 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: foilShine 4.5s linear infinite;
-      filter: drop-shadow(0 2px 10px rgba(229, 190, 117, 0.35));
-    }
-
-    @keyframes foilShine {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
-    }
-
-    /* Sobre inicial con botón al medio */
-    .envelope-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(28, 9, 18, 0.72);
-      backdrop-filter: blur(12px);
-      transition: opacity 0.65s ease, visibility 0.65s ease;
-    }
-
-    .envelope-screen.opened {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .envelope-scene {
-      perspective: 1200px;
-      width: 100%;
-      max-width: 390px;
-      text-align: center;
-    }
-
-    .envelope {
-      position: relative;
-      width: 100%;
-      height: 265px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, #F8DCE6 0%, #E7B7C9 100%);
-      border: 2px solid var(--dorado-2);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
-      overflow: visible;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 150px;
-      background: linear-gradient(180deg, #FBEAF0 0%, #DFA8BD 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-      border-bottom: 1px solid rgba(229, 190, 117, 0.5);
-    }
-
-    .envelope.open .envelope-flap {
-      transform: rotateX(172deg);
-    }
-
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(242, 206, 220, 0.45) 0%, #D99EB5 100%);
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 24px 18px;
-      color: var(--bordo-girly);
-    }
-
-    .envelope-label {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.35rem;
-      line-height: 1;
-      color: var(--bordo-girly);
-    }
-
-    .envelope-sub {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .seal-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -42%);
-      z-index: 5;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 2px solid var(--dorado-1);
-      background: radial-gradient(circle at 30% 30%, #FFF3C4, #D9A752 65%, #8F611E 100%);
-      color: #361321;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 232, 163, 0.65);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .seal-btn:hover {
-      transform: translate(-50%, -42%) scale(1.07);
-    }
-
-    /* Contenido principal */
-    .container {
-      position: relative;
-      z-index: 10;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px 76px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: 1px solid var(--borde-oro);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
-
-    .btn-glass {
-      background: rgba(45, 16, 28, 0.72);
-      color: var(--crema);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #FFF0BE, #D9A752);
-      color: #351220;
-      border-color: var(--dorado-1);
-      box-shadow: 0 10px 24px rgba(217, 167, 82, 0.35);
-    }
-
-    .card {
-      background: var(--vidrio);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--borde-oro);
-      border-radius: 28px;
-      padding: 32px 24px;
-      margin-bottom: 20px;
-      text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
-    }
-
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--rosa-suave);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.6rem, 12vw, 5.2rem);
-      font-weight: 400;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .age-line {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      font-style: italic;
-      margin-bottom: 14px;
-    }
-
-    .date-line {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--crema);
-      margin-bottom: 18px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 460px;
-      margin: 0 auto 22px;
-    }
-
-    .cd-box {
-      background: rgba(255, 244, 248, 0.12);
-      border: 1px solid var(--borde-oro);
-      border-radius: 16px;
-      padding: 12px 6px;
-    }
-
-    .cd-box span {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .cd-box small {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--rosa-suave);
-    }
-
-    h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.7rem;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .info-box {
-      background: rgba(255, 244, 248, 0.08);
-      border: 1px solid rgba(229, 190, 117, 0.35);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .info-box h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      color: var(--dorado-1);
-      margin-bottom: 6px;
-    }
-
-    .info-box p {
-      font-size: 0.92rem;
-      color: #FCECF2;
-    }
-
-    .form-group {
-      text-align: left;
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--dorado-1);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--borde-oro);
-      background: rgba(28, 9, 18, 0.78);
-      color: var(--crema);
-      font-family: inherit;
-      font-size: 0.94rem;
-    }
-
-    .rsvp-ok {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 240, 190, 0.16);
-      border: 1px solid var(--dorado-2);
-      color: var(--dorado-1);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--rosa-suave);
-      padding-top: 8px;
-    }
-
-    footer a { color: var(--dorado-1); font-weight: 700; }
-
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mili cumple 22 | Tu Sobre Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Unbounded:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#5a1c36;--rosa:#ffe3ee;--oro:#c99532}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,sans-serif;color:var(--vino);background:#f6cddb;overflow-x:hidden}
+.fondo{position:fixed;inset:-18px;background:url("fondocumplemili.jpg") center/cover;animation:respira 9s ease-in-out infinite}
+.velo{position:fixed;inset:0;background:linear-gradient(#fff0f544,#ffd9e788);animation:asoma 9s ease-in-out infinite}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+main{position:relative;z-index:2;max-width:620px;margin:auto;padding:16px 16px 60px;text-align:center}
+nav{display:flex;justify-content:space-between;gap:8px}
+.btn{display:inline-block;position:relative;overflow:hidden;font:600 1rem Outfit,sans-serif;color:#4a2a05;background:linear-gradient(135deg,#fff6c9,#e9bd57 45%,#fff0b0 65%,#c99532);border:1px solid #fff5c2;border-radius:99px;padding:13px 22px;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px #c9953288}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,#0000,#fffd,#0000);animation:barrido 2.6s infinite}
+.btn:focus-visible,.sello:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+header{min-height:86vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+header,section{background:#fff5f9d9;border:2px solid #e9bd57;border-radius:28px;padding:30px 20px;margin:18px 0;box-shadow:0 0 34px #ffe29aaa}
+.oro{font-family:Unbounded,sans-serif;font-weight:900;background:linear-gradient(110deg,#8a5a10,#d9a43c 30%,#fbe29a 45%,#a8701b 60%,#d9a43c 80%,#8a5a10);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 4s linear infinite}
+h1{font-size:clamp(3.6rem,19vw,7.5rem);line-height:1.1}
+h2{font-size:1.45rem;margin-bottom:16px}
+p{font-size:1.1rem;line-height:1.6}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.cuenta div{background:#fff;border:1px solid #e9bd57;border-radius:16px;padding:12px 2px}
+.cuenta b{display:block;font:600 1.5rem Unbounded,sans-serif}
+label{display:block;text-align:left;font-weight:600;margin-bottom:6px}
+input,select{width:100%;font:1rem Outfit,sans-serif;color:var(--vino);background:#fff;border:1px solid #c99532;border-radius:12px;padding:13px;margin-bottom:14px}
+.sobre-pantalla{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:#fbe3ecdd;transition:opacity .65s,visibility .65s}
+.sobre-pantalla.abierto{opacity:0;visibility:hidden}
+.sobre{position:relative;width:100%;max-width:390px;height:265px;perspective:1200px;border-radius:22px;background:linear-gradient(160deg,#fff0f5,#f4c6d7);border:2px solid #e5be75;box-shadow:0 28px 60px #7a2a4a55}
+.solapa{position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(#fff8fa,#edbdd0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s;z-index:3}
+.sobre.open .solapa{transform:rotateX(172deg)}
+.bolsillo{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:24px}
+.sello{position:absolute;top:50%;left:50%;translate:-50% -42%;z-index:5;width:88px;height:88px;border-radius:50%;border:2px solid #fff3c4;background:radial-gradient(circle at 30% 30%,#fff8d6,#e0ae4c 65%,#a97620);color:#4a2a05;font:600 .95rem Outfit,sans-serif;cursor:pointer;box-shadow:0 0 30px #ffd76a;animation:pulso 1.6s infinite}
+.audio-nota{font-size:.9rem;color:#7a4b5d;margin-top:8px}
+@keyframes respira{0%,100%{filter:blur(6px) saturate(1.1) brightness(1.02);transform:scale(1.08)}50%{filter:blur(0) saturate(1.25) brightness(1.12);transform:scale(1.02)}}
+@keyframes asoma{50%{opacity:.35}}
+@keyframes foil{to{background-position:250% 0}}
+@keyframes barrido{60%,100%{left:130%}}
+@keyframes pulso{50%{scale:1.09}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div class="bg-veil" aria-hidden="true"></div>
-  <div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
+<div class="fondo"></div><div class="velo"></div>
+<canvas id="c"></canvas>
 
-  <!-- Sobre inicial con botón en el medio -->
-  <div class="envelope-screen" id="envelopeScreen">
-    <div class="envelope-scene">
-      <div class="envelope" id="envelopeBox">
-        <div class="envelope-flap"></div>
-        <div class="envelope-pocket">
-          <div class="envelope-label">Mili • 22</div>
-          <div class="envelope-sub">21 de Enero • Dress Code Brillos</div>
-        </div>
-        <button type="button" class="seal-btn" onclick="abrirSobre()">Abrir<br>✨</button>
-      </div>
-    </div>
+<div class="sobre-pantalla" id="sobre">
+  <div class="sobre" id="caja">
+    <div class="solapa"></div>
+    <div class="bolsillo"><div class="oro" style="font-size:1.6rem">Mili 22</div><p>21 de enero, dress code brillos</p></div>
+    <button type="button" class="sello" onclick="abrir()">Abrir ✨</button>
   </div>
+</div>
 
-  <div class="container">
-    <div class="top-bar">
-      <a href="../../index.html" class="btn btn-glass btn-sm">← Tu Sobre Digital</a>
-      <button type="button" class="btn btn-glass btn-sm" id="musicBtn" onclick="toggleMusica()">
-        🔇 Música: OFF
-      </button>
+<main>
+  <nav>
+    <a class="btn" href="../../index.html">Tu Sobre Digital</a>
+    <button type="button" class="btn" id="mbtn" onclick="alternar()">Música: no</button>
+  </nav>
+
+  <header>
+    <p>Estás invitada a celebrar</p>
+    <h1 class="oro">MILI</h1>
+    <div class="oro edad">cumple 22</div>
+    <p>Jueves 21 de enero de 2027</p>
+    <div class="cuenta">
+      <div><b id="d">--</b>días</div><div><b id="h">--</b>horas</div>
+      <div><b id="m">--</b>min</div><div><b id="s">--</b>seg</div>
     </div>
+    <a class="btn" href="#rsvp">Confirmar asistencia</a>
+  </header>
 
-    <section class="card">
-      <div class="eyebrow">✦ Estás invitada a celebrar ✦</div>
-      <h1 class="gold-foil">Mili</h1>
-      <div class="age-line gold-foil">¡Mis 22 años!</div>
-      <div class="date-line">Miércoles 21 de enero de 2027</div>
+  <section>
+    <h2 class="oro">Dress code: brillos</h2>
+    <p>Glitter, strass, satinados o cualquier detalle que encienda la pista.</p>
+    <p>Te espero el 21 de enero para brindar.</p>
+    <p class="audio-nota" id="audioEstado">Música girly lista al abrir el sobre.</p>
+  </section>
 
-      <div class="countdown">
-        <div class="cd-box"><span id="d-days" class="gold-foil">--</span><small>Días</small></div>
-        <div class="cd-box"><span id="d-hours" class="gold-foil">--</span><small>Hs</small></div>
-        <div class="cd-box"><span id="d-mins" class="gold-foil">--</span><small>Min</small></div>
-        <div class="cd-box"><span id="d-secs" class="gold-foil">--</span><small>Seg</small></div>
-      </div>
+  <section id="rsvp">
+    <h2 class="oro">Confirmá tu lugar</h2>
+    <form onsubmit="enviar(event)">
+      <label for="nombre">Tu nombre y apellido</label>
+      <input id="nombre" required placeholder="Ej: Camila Torres">
+      <label for="va">¿Venís?</label>
+      <select id="va">
+        <option>¡Sí, voy con todo el brillo!</option>
+        <option>No voy a poder esta vez</option>
+      </select>
+      <button type="submit" class="btn" style="width:100%">Enviar por WhatsApp</button>
+    </form>
+  </section>
 
-      <a href="#rsvp" class="btn btn-gold">Confirmar asistencia</a>
-    </section>
+  <footer>Creado con <a href="../../index.html">Tu Sobre Digital</a>, @tusobredigital</footer>
+</main>
 
-    <section class="card">
-      <h2 class="gold-foil">Detalles de la noche</h2>
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>✨ Dress Code</h3>
-          <p><strong>Brillos</strong><br>Glitter, strass, satinados o detalles luminosos.</p>
-        </div>
-        <div class="info-box">
-          <h3>📅 Fecha</h3>
-          <p><strong>21 de enero de 2027</strong><br>¡Te espero para brindar!</p>
-        </div>
-      </div>
-    </section>
+<script>
+const $=id=>document.getElementById(id);
+const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    <section id="rsvp" class="card">
-      <h2 class="gold-foil">Confirmá tu lugar</h2>
-      <form onsubmit="enviarRsvp(event)">
-        <div class="form-group">
-          <label for="nombre">Tu nombre y apellido *</label>
-          <input type="text" id="nombre" required placeholder="Ej: Lucila Giordano" />
-        </div>
-        <div class="form-group">
-          <label for="asistencia">¿Venís? *</label>
-          <select id="asistencia" required>
-            <option value="¡Sí, voy con todo el brillo!">¡Sí, voy con todo el brillo!</option>
-            <option value="No podré asistir esta vez">No podré asistir esta vez</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%;">Enviar por WhatsApp</button>
-      </form>
-      <div class="rsvp-ok" id="rsvpOk"></div>
-    </section>
+/* Glitter y confeti en alta definición */
+const c=$("c"),x=c.getContext("2d"),colores=["#fff","#ffe08a","#e3ac3d","#ff9fc4"];
+function medir(){const r=devicePixelRatio||1;c.width=innerWidth*r;c.height=innerHeight*r;x.setTransform(r,0,0,r,0,0)}
+medir();addEventListener("resize",medir);
+const azar=n=>Math.random()*n;
+const luces=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),t:2+azar(7),f:azar(6.3),c:colores[azar(4)|0]}));
+let confeti=[];
+function explotar(px,py,n){if(quieto)return;for(let i=0;i<n;i++)confeti.push({x:px,y:py,vx:azar(14)-7,vy:azar(12)-10,g:azar(6.3),v:1,c:colores[azar(4)|0]})}
+function destello(px,py,t){x.beginPath();x.moveTo(px,py-t);x.quadraticCurveTo(px,py,px+t,py);x.quadraticCurveTo(px,py,px,py+t);x.quadraticCurveTo(px,py,px-t,py);x.quadraticCurveTo(px,py,px,py-t);x.fill()}
+function dibujar(ms){
+  x.clearRect(0,0,innerWidth,innerHeight);
+  for(const l of luces){x.globalAlpha=Math.abs(Math.sin(ms/600+l.f));x.fillStyle=l.c;destello(l.x*innerWidth,(l.y*innerHeight+ms/70)%innerHeight,l.t)}
+  for(const p of confeti){p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.98;p.g+=.2;p.v-=.008;x.globalAlpha=Math.max(p.v,0);x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.g);x.fillRect(-4,-2,9,5);x.restore()}
+  confeti=confeti.filter(p=>p.v>0);x.globalAlpha=1;
+  if(!quieto)requestAnimationFrame(dibujar);
+}
+requestAnimationFrame(dibujar);
+addEventListener("pointerdown",e=>explotar(e.clientX,e.clientY,18));
 
-    <footer>
-      Creado con <a href="../../index.html">Tu Sobre Digital</a> • @tusobredigital
-    </footer>
-  </div>
+/* Audio: prioriza cancion.mp3 local; si no existe, usa melodía girly con Web Audio API */
+const INICIO=0;
+const tema=new Audio("cancion.mp3");
+tema.loop=true;
+let usandoLocal=false,audioCtx=null,timer=null,sonando=false,idx=0;
+const notas=[
+  [523.25,.26],[659.25,.26],[783.99,.26],[987.77,.4],
+  [880.00,.26],[783.99,.26],[659.25,.45],
+  [587.33,.26],[698.46,.26],[880.00,.26],[1046.50,.45],
+  [783.99,.32],[659.25,.48]
+];
 
-  <script>
-    // Destellos dorados suaves
-    const sparklesLayer = document.getElementById("sparklesLayer");
-    for (let i = 0; i < 26; i++) {
-      const s = document.createElement("div");
-      s.className = "sparkle";
-      s.textContent = i % 2 === 0 ? "✦" : "✧";
-      s.style.left = `${(Math.random() * 100).toFixed(1)}%`;
-      s.style.fontSize = `${(0.75 + Math.random() * 0.95).toFixed(2)}rem`;
-      s.style.animationDuration = `${(6 + Math.random() * 7).toFixed(2)}s`;
-      s.style.animationDelay = `${(Math.random() * 6).toFixed(2)}s`;
-      sparklesLayer.appendChild(s);
-    }
+function sonarNota(){
+  if(!sonando||usandoLocal||!audioCtx)return;
+  const [f,d]=notas[idx%notas.length];
+  const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+  osc.type="triangle";
+  osc.frequency.value=f;
+  g.gain.setValueAtTime(.05,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0008,audioCtx.currentTime+d*.95);
+  osc.connect(g);g.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+d);
+  idx++;
+  timer=setTimeout(sonarNota,d*1000+80);
+}
 
-    // Música girly suave (Web Audio API - arpegio pop/pastel en bucle)
-    let audioCtx = null;
-    let musicTimer = null;
-    let musicOn = false;
-    const melody = [
-      [523.25, 0.28], [659.25, 0.28], [783.99, 0.28], [987.77, 0.42],
-      [880.00, 0.28], [783.99, 0.28], [659.25, 0.45],
-      [587.33, 0.28], [698.46, 0.28], [880.00, 0.28], [1046.50, 0.45],
-      [783.99, 0.35], [659.25, 0.5]
-    ];
-    let idx = 0;
+function iniciarSynth(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  clearTimeout(timer);
+  sonarNota();
+  $("audioEstado").textContent="Sonando melodía girly integrada (podés subir cancion.mp3 para usar tu clip).";
+}
 
-    function playGirlyNote() {
-      if (!musicOn || !audioCtx) return;
-      const [freq, dur] = melody[idx % melody.length];
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur * 0.95);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-      idx++;
-      musicTimer = setTimeout(playGirlyNote, dur * 1000 + 90);
-    }
+function musica(si){
+  sonando=si;
+  $("mbtn").textContent=si?"Música: sí":"Música: no";
+  if(!si){tema.pause();clearTimeout(timer);return}
+  if(usandoLocal){tema.play().catch(()=>{});return}
+  tema.currentTime=INICIO;
+  tema.play().then(()=>{usandoLocal=true;$("audioEstado").textContent="Sonando cancion.mp3";}).catch(()=>iniciarSynth());
+}
 
-    function iniciarMusica() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      musicOn = true;
-      document.getElementById("musicBtn").textContent = "🔊 Música: ON";
-      clearTimeout(musicTimer);
-      playGirlyNote();
-    }
+function alternar(){musica(!sonando)}
+function abrir(){$("caja").classList.add("open");musica(true);setTimeout(()=>{$("sobre").classList.add("abierto");explotar(innerWidth/2,innerHeight/2,180)},780)}
 
-    function pausarMusica() {
-      musicOn = false;
-      clearTimeout(musicTimer);
-      document.getElementById("musicBtn").textContent = "🔇 Música: OFF";
-    }
+/* Cuenta regresiva */
+const meta=new Date("2027-01-21T21:00:00-03:00").getTime();
+function tic(){const s=Math.max(0,meta-Date.now())/1000|0;[["d",s/86400],["h",s/3600%24],["m",s/60%60],["s",s%60]].forEach(([id,v])=>$(id).textContent=String(v|0).padStart(2,"0"))}
+tic();setInterval(tic,1000);
 
-    function toggleMusica() {
-      if (musicOn) pausarMusica();
-      else iniciarMusica();
-    }
-
-    function abrirSobre() {
-      const env = document.getElementById("envelopeBox");
-      env.classList.add("open");
-      iniciarMusica();
-      setTimeout(() => {
-        document.getElementById("envelopeScreen").classList.add("opened");
-      }, 780);
-    }
-
-    // Cuenta regresiva al 21 de enero de 2027
-    const target = new Date("2027-01-21T21:00:00-03:00").getTime();
-    function tick() {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById("d-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
-      document.getElementById("d-hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
-      document.getElementById("d-mins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
-      document.getElementById("d-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    }
-    tick();
-    setInterval(tick, 1000);
-
-    function enviarRsvp(e) {
-      e.preventDefault();
-      const nombre = document.getElementById("nombre").value.trim();
-      const asistencia = document.getElementById("asistencia").value;
-      const texto = `¡Hola! Soy ${nombre} y confirmo para los 22 de Mili (21/01, Dress Code Brillos): ${asistencia}`;
-      const ok = document.getElementById("rsvpOk");
-      ok.style.display = "block";
-      ok.textContent = "✓ ¡Listo! Se abrió WhatsApp con tu confirmación.";
-      window.open(`https://wa.me/5493584818813?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
-      e.target.reset();
-    }
-  </script>
+function enviar(e){
+  e.preventDefault();
+  const texto=`¡Hola! Soy ${$("nombre").value.trim()} y confirmo para los 22 de Mili (21/01, dress code brillos): ${$("va").value}`;
+  open(`https://wa.me/5493584818813?text=${encodeURIComponent(texto)}`,"_blank","noopener,noreferrer");
+  explotar(innerWidth/2,innerHeight/2,120);e.target.reset();
+}
+</script>
 </body>
 </html>
